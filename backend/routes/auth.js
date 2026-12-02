@@ -1,6 +1,9 @@
 import { compare, hash } from "bcryptjs";
 import { Router } from "express";
 import jwt from "jsonwebtoken";
+import authMiddleware from "../middleware/authMiddleware.js";
+
+import { deleteAccount, updateProfile } from "../controllers/userController.js";
 import User from "../models/User.js";
 
 const { sign } = jwt;
@@ -39,7 +42,7 @@ router.post("/signup", async (req, res) => {
       process.env.JWT_SECRET,
       {
         expiresIn: "30d",
-      }
+      },
     );
 
     res.json({
@@ -86,7 +89,7 @@ router.post("/login", async (req, res) => {
       process.env.JWT_SECRET,
       {
         expiresIn: "30d",
-      }
+      },
     );
 
     res.json({
@@ -101,5 +104,11 @@ router.post("/login", async (req, res) => {
     });
   }
 });
+
+//update
+router.put("/profile", authMiddleware, updateProfile);
+
+//delete
+router.delete("/delete", authMiddleware, deleteAccount);
 
 export default router;

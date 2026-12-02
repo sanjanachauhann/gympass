@@ -7,8 +7,11 @@ import { webcrypto } from "node:crypto";
 import authRoutes from "./routes/auth.js";
 import gymRoutes from "./routes/gym.js";
 import passRoutes from "./routes/pass.js";
+import paymentRoutes from "./routes/paymentRoutes.js";
 
 dotenv.config();
+
+console.log(gymRoutes);
 
 if (!globalThis.crypto?.getRandomValues) {
   Object.defineProperty(globalThis, "crypto", {
@@ -19,7 +22,7 @@ if (!globalThis.crypto?.getRandomValues) {
 
 const app = express();
 const HOST = process.env.HOST || "0.0.0.0";
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || 5001;
 const MONGO_URI = process.env.MONGO_URI;
 
 app.use(cors());
@@ -32,8 +35,10 @@ app.get("/", (_req, res) => {
 });
 
 app.use("/api/auth", authRoutes);
-app.use("/api/gyms", gymRoutes);
+app.use("/api/gym", gymRoutes);
 app.use("/api/pass", passRoutes);
+
+app.use("/api/payment", paymentRoutes);
 
 if (!MONGO_URI) {
   console.error("MONGO_URI is missing in backend/.env");

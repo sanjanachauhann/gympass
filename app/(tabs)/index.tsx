@@ -5,8 +5,8 @@ import { router, useFocusEffect } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
 import { Alert, ScrollView, Text, TouchableOpacity, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { getNearbyGyms } from "../../backend/middleware/gymMiddleware";
-import { getActivePasses } from "../../backend/middleware/passMiddleware";
+// import { getNearbyGyms } from "../../backend/middleware/gymMiddleware";
+import { getPasses } from "../../backend/middleware/passMiddleware";
 import { useLocationStore } from "../../store/locationStore";
 
 type SavedLocation = {
@@ -98,7 +98,7 @@ export default function Home() {
     try {
       setIsLoadingPasses(true);
 
-      const data = await getActivePasses();
+      const data = await getPasses();
 
       setActivePasses(Array.isArray(data) ? data : []);
     } catch (error) {
@@ -116,29 +116,27 @@ export default function Home() {
   const { currentLocation, latitude, longitude, setLocation } =
     useLocationStore();
 
-  const loadNearbyGyms = useCallback(async () => {
-    if (!latitude || !longitude) {
-      setNearbyGyms([]);
-      return;
-    }
+  // const loadNearbyGyms = useCallback(async () => {
+  //   if (!latitude || !longitude) {
+  //     setNearbyGyms([]);
+  //     return;
+  //   }
 
-    try {
-      setIsLoadingGyms(true);
+  //   try {
+  //     setIsLoadingGyms(true);
+  //     const data = await getNearbyGyms(latitude, longitude, selectedRadius);
+  //     setNearbyGyms(Array.isArray(data) ? data : []);
+  //   } catch (error) {
+  //     console.log(error);
+  //     setNearbyGyms([]);
+  //   } finally {
+  //     setIsLoadingGyms(false);
+  //   }
+  // }, [latitude, longitude, selectedRadius]);
 
-      const data = await getNearbyGyms(latitude, longitude, selectedRadius);
-
-      setNearbyGyms(Array.isArray(data) ? data : []);
-    } catch (error) {
-      console.log(error);
-      setNearbyGyms([]);
-    } finally {
-      setIsLoadingGyms(false);
-    }
-  }, [latitude, longitude, selectedRadius]);
-
-  useEffect(() => {
-    loadNearbyGyms();
-  }, [loadNearbyGyms]);
+  // useEffect(() => {
+  //   loadNearbyGyms();
+  // }, [loadNearbyGyms]);
 
   // GET DEVICE LOCATION
   const getCurrentLocation = useCallback(async () => {
@@ -224,7 +222,7 @@ export default function Home() {
   useFocusEffect(
     useCallback(() => {
       loadPasses();
-      loadNearbyGyms();
+      // loadNearbyGyms();
 
       const loadLocation = async () => {
         const savedLocation = await readSavedLocation();
@@ -239,7 +237,8 @@ export default function Home() {
       };
 
       loadLocation();
-    }, [loadNearbyGyms, loadPasses, setLocation]),
+      // }, [loadNearbyGyms, loadPasses, setLocation]),
+    }, [loadPasses, setLocation]),
   );
   return (
     <ScrollView
@@ -366,6 +365,13 @@ export default function Home() {
               alignItems: "center",
             }}
           >
+            <Text
+              style={{
+                fontSize: 42,
+              }}
+            >
+              🏋️
+            </Text>
             <Text
               style={{
                 color: "white",
@@ -588,11 +594,18 @@ export default function Home() {
                   </View>
 
                   <TouchableOpacity
-                    onPress={() => router.push("/qr-pass")}
+                    onPress={() =>
+                      router.push({
+                        pathname: "/qr-pass",
+                        params: {
+                          passId: pass?._id,
+                        },
+                      })
+                    }
                     activeOpacity={0.85}
                     style={{
                       marginTop: 26,
-                      backgroundColor: "#00F5D4",
+                      backgroundColor: "#f5f500",
                       paddingVertical: 16,
                       borderRadius: 18,
                       justifyContent: "center",
@@ -620,257 +633,43 @@ export default function Home() {
         </View>
 
         {/* CREATE PASS */}
-        <TouchableOpacity
-          onPress={() => router.push("/(tabs)/explore")}
-          activeOpacity={0.85}
-          style={{
-            marginTop: 26,
-            backgroundColor: "#00F5D4",
-            paddingVertical: 18,
-            borderRadius: 20,
-            justifyContent: "center",
-            alignItems: "center",
-            flexDirection: "row",
-            shadowColor: "#00F5D4",
-            shadowOpacity: 0.18,
-            shadowRadius: 18,
-            shadowOffset: {
-              width: 0,
-              height: 0,
-            },
-            elevation: 6,
-          }}
-        >
-          <Ionicons name="add-circle" size={22} color="#050505" />
 
-          <Text
+        {!isLoadingPasses && (
+          <TouchableOpacity
+            onPress={() => router.push("/(tabs)/explore")}
+            activeOpacity={0.85}
             style={{
-              color: "#050505",
-              fontWeight: "bold",
-              marginLeft: 8,
-              fontSize: 16,
+              marginTop: 26,
+              backgroundColor: "#00F5D4",
+              paddingVertical: 18,
+              borderRadius: 20,
+              justifyContent: "center",
+              alignItems: "center",
+              flexDirection: "row",
+              shadowColor: "#00F5D4",
+              shadowOpacity: 0.18,
+              shadowRadius: 18,
+              shadowOffset: {
+                width: 0,
+                height: 0,
+              },
+              elevation: 6,
             }}
           >
-            Create Pass
-          </Text>
-        </TouchableOpacity>
-
-        {/* TITLE */}
-        <View style={{ marginTop: 35 }}>
-          <Text
-            style={{
-              color: "white",
-              fontSize: 34,
-              fontWeight: "bold",
-            }}
-          >
-            Nearby Gyms
-          </Text>
-
-          <Text
-            style={{
-              color: "#777",
-              fontSize: 15,
-              marginTop: 8,
-            }}
-          >
-            Discover gyms around your current location
-          </Text>
-        </View>
-
-        <ScrollView
-          horizontal
-          showsHorizontalScrollIndicator={false}
-          style={{ marginTop: 20 }}
-        >
-          {distanceOptions.map((radius) => {
-            const isSelected = selectedRadius === radius;
-
-            return (
-              <TouchableOpacity
-                key={radius}
-                onPress={() => setSelectedRadius(radius)}
-                activeOpacity={0.85}
-                style={{
-                  marginRight: 12,
-                  backgroundColor: isSelected ? "#00F5D4" : "#111",
-                  paddingHorizontal: 18,
-                  paddingVertical: 12,
-                  borderRadius: 18,
-                  borderWidth: 1,
-                  borderColor: isSelected
-                    ? "#00F5D4"
-                    : "rgba(255,255,255,0.05)",
-                }}
-              >
-                <Text
-                  style={{
-                    color: isSelected ? "#050505" : "white",
-                    fontWeight: "700",
-                  }}
-                >
-                  {radius} KM
-                </Text>
-              </TouchableOpacity>
-            );
-          })}
-        </ScrollView>
-
-        {isLoadingGyms ? (
-          <View
-            style={{
-              marginTop: 22,
-              backgroundColor: "#111",
-              borderRadius: 24,
-              padding: 22,
-              borderWidth: 1,
-              borderColor: "rgba(255,255,255,0.06)",
-            }}
-          >
-            <Text style={{ color: "#777", fontSize: 15 }}>
-              Finding gyms near you...
-            </Text>
-          </View>
-        ) : nearbyGyms.length === 0 ? (
-          <View
-            style={{
-              marginTop: 22,
-              backgroundColor: "#111",
-              borderRadius: 24,
-              padding: 22,
-              borderWidth: 1,
-              borderColor: "rgba(255,255,255,0.06)",
-            }}
-          >
-            <Text
-              style={{
-                color: "white",
-                fontSize: 20,
-                fontWeight: "700",
-              }}
-            >
-              No gyms found nearby
-            </Text>
+            <Ionicons name="add-circle" size={22} color="#050505" />
 
             <Text
               style={{
-                color: "#777",
-                marginTop: 8,
-                fontSize: 14,
-                lineHeight: 20,
+                color: "#050505",
+                fontWeight: "bold",
+                marginLeft: 8,
+                fontSize: 16,
               }}
             >
-              Try increasing the distance radius or choosing another location.
+              Create Pass
             </Text>
-          </View>
-        ) : (
-          nearbyGyms.map((gym) => (
-            <TouchableOpacity
-              key={gym._id || gym.id}
-              onPress={() =>
-                router.push({
-                  pathname: "/gym-details",
-                  params: {
-                    gymId: gym._id || gym.id,
-                    gymName: gym.gymName || "Gym",
-                  },
-                })
-              }
-              activeOpacity={0.85}
-              style={{
-                marginTop: 22,
-                backgroundColor: "#111",
-                borderRadius: 28,
-                padding: 20,
-                borderWidth: 1,
-                borderColor: "rgba(255,255,255,0.04)",
-              }}
-            >
-              <View
-                style={{
-                  flexDirection: "row",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                }}
-              >
-                <View style={{ flex: 1, paddingRight: 14 }}>
-                  <Text
-                    numberOfLines={1}
-                    style={{
-                      color: "white",
-                      fontSize: 22,
-                      fontWeight: "700",
-                    }}
-                  >
-                    {gym.gymName || "Gym"}
-                  </Text>
-
-                  <Text
-                    numberOfLines={2}
-                    style={{
-                      color: "#777",
-                      marginTop: 6,
-                      fontSize: 14,
-                      lineHeight: 20,
-                    }}
-                  >
-                    {gym.address || "Address not available"}
-                  </Text>
-                </View>
-
-                <View
-                  style={{
-                    backgroundColor: "rgba(0,245,212,0.12)",
-                    paddingHorizontal: 14,
-                    paddingVertical: 8,
-                    borderRadius: 14,
-                  }}
-                >
-                  <Text
-                    style={{
-                      color: "#00F5D4",
-                      fontWeight: "700",
-                    }}
-                  >
-                    {typeof gym.distanceKm === "number"
-                      ? `${gym.distanceKm.toFixed(1)} KM`
-                      : "NEAR"}
-                  </Text>
-                </View>
-              </View>
-
-              <View
-                style={{
-                  marginTop: 18,
-                  flexDirection: "row",
-                  alignItems: "center",
-                }}
-              >
-                <Ionicons name="star" size={18} color="#FFD166" />
-
-                <Text
-                  style={{
-                    color: "white",
-                    marginLeft: 6,
-                    fontWeight: "700",
-                  }}
-                >
-                  {gym.rating?.toFixed(1) || "New"}
-                </Text>
-
-                <Text
-                  style={{
-                    color: "#777",
-                    marginLeft: 8,
-                  }}
-                >
-                  within {selectedRadius} KM radius
-                </Text>
-              </View>
-            </TouchableOpacity>
-          ))
+          </TouchableOpacity>
         )}
-
         <View style={{ height: 120 }} />
       </SafeAreaView>
     </ScrollView>

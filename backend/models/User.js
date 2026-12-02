@@ -5,6 +5,7 @@ const userSchema = new mongoose.Schema({
   email: String,
   phone: String,
   password: String,
+  photo: String,
 });
 
 export default mongoose.model("User", userSchema);

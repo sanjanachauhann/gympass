@@ -2,9 +2,16 @@ import mongoose from "mongoose";
 
 const gymSchema = new mongoose.Schema(
   {
-    googlePlaceId: {
+    partnerId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Partner",
+      required: true,
+    },
+
+    placeId: {
       type: String,
       required: true,
+      unique: true,
     },
 
     gymName: {
@@ -12,19 +19,43 @@ const gymSchema = new mongoose.Schema(
       required: true,
     },
 
-    address: String,
+    address: {
+      type: String,
+      default: "",
+    },
 
-    latitude: Number,
+    rating: {
+      type: Number,
+      default: 0,
+    },
 
-    longitude: Number,
+    passes: {
+      daily: {
+        type: Number,
+        default: 0,
+      },
+      weekly: {
+        type: Number,
+        default: 0,
+      },
+      monthly: {
+        type: Number,
+        default: 0,
+      },
+      yearly: {
+        type: Number,
+        default: 0,
+      },
+    },
 
-    photos: [String],
-
-    rating: Number,
+    photos: {
+      type: [String],
+      default: [],
+    },
   },
   {
     timestamps: true,
-  }
+  },
 );
 
 export default mongoose.model("Gym", gymSchema);

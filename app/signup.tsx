@@ -18,6 +18,7 @@ import { router } from "expo-router";
 
 import { Ionicons } from "@expo/vector-icons";
 
+import { useAuth } from "@/context/AuthContext";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { signupUser } from "../backend/services/authService";
 
@@ -55,6 +56,8 @@ export default function Signup() {
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const [errorMessage, setErrorMessage] = useState("");
+
+  const { setUser, setToken } = useAuth();
 
   const scrollViewRef = useRef<ScrollView>(null);
 
@@ -100,7 +103,7 @@ export default function Signup() {
           duration: 1800,
           useNativeDriver: true,
         }),
-      ])
+      ]),
     ).start();
   }, []);
 
@@ -115,7 +118,7 @@ export default function Signup() {
       scrollViewRef.current?.scrollResponderScrollNativeHandleToKeyboard(
         input,
         120,
-        true
+        true,
       );
     }, 80);
   };
@@ -131,7 +134,7 @@ export default function Signup() {
     // VALIDATION
     if (!name || !email || !phone || !password) {
       setErrorMessage(
-        "Please fill in all fields before creating your account."
+        "Please fill in all fields before creating your account.",
       );
 
       return;
@@ -147,6 +150,10 @@ export default function Signup() {
 
       // SAVE USER
       await AsyncStorage.setItem("user", JSON.stringify(data.user));
+
+      //set user in Auth provider
+      setUser(data.user);
+      setToken(data.token);
 
       // NAVIGATE
       router.replace("/(tabs)");
@@ -175,7 +182,7 @@ export default function Signup() {
               flex: 1,
               backgroundColor: "#050505",
               justifyContent: "center",
-              paddingHorizontal: 24,
+              // paddingHorizontal: 24,
               paddingVertical: 24,
             }}
           >

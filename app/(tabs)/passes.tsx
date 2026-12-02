@@ -1,28 +1,42 @@
-import { Ionicons } from '@expo/vector-icons';
-import { router, useFocusEffect } from 'expo-router';
-import { useCallback, useState } from 'react';
+import { Ionicons } from "@expo/vector-icons";
+import { router, useFocusEffect } from "expo-router";
+import { useCallback, useState } from "react";
 import {
   ActivityIndicator,
   ScrollView,
   Text,
   TouchableOpacity,
   View,
-} from 'react-native';
-import { SafeAreaView } from 'react-native-safe-area-context';
-import { getPasses } from '../../backend/middleware/passMiddleware';
+} from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
+import { getPasses } from "../../backend/middleware/passMiddleware";
+
+// type Pass = {
+//   _id?: string;
+//   id?: string;
+//   gymId?: string;
+//   gymName?: string;
+//   duration?: number;
+//   price?: number;
+//   passType?: string;
+//   purchaseDate?: string;
+//   expiryDate?: string;
+//   active?: boolean;
+//   isActive?: boolean;
+//   photos?: string[];
+//   rating?: string;
+// };
 
 type Pass = {
   _id?: string;
-  id?: string;
   gymId?: string;
   gymName?: string;
-  duration?: number;
-  price?: number;
   passType?: string;
+  price?: number;
   purchaseDate?: string;
   expiryDate?: string;
-  active?: boolean;
-  isActive?: boolean;
+  validityDays?: number;
+  status?: string;
 };
 
 const getDaysRemaining = (expiryDate?: string) => {
@@ -50,6 +64,7 @@ export default function Passes() {
       setIsLoading(true);
 
       const data = await getPasses();
+      console.log(data);
 
       setPasses(Array.isArray(data) ? data : []);
     } catch (error) {
@@ -63,14 +78,14 @@ export default function Passes() {
   useFocusEffect(
     useCallback(() => {
       loadPasses();
-    }, [loadPasses])
+    }, [loadPasses]),
   );
 
   return (
     <ScrollView
       style={{
         flex: 1,
-        backgroundColor: '#050505',
+        backgroundColor: "#050505",
       }}
       showsVerticalScrollIndicator={false}
     >
@@ -78,9 +93,9 @@ export default function Passes() {
         <View style={{ marginTop: 10 }}>
           <Text
             style={{
-              color: 'white',
+              color: "white",
               fontSize: 34,
-              fontWeight: 'bold',
+              fontWeight: "bold",
             }}
           >
             My Passes
@@ -88,7 +103,7 @@ export default function Passes() {
 
           <Text
             style={{
-              color: '#777',
+              color: "#777",
               marginTop: 8,
               fontSize: 15,
             }}
@@ -101,18 +116,18 @@ export default function Passes() {
           <View
             style={{
               marginTop: 28,
-              backgroundColor: '#111',
+              backgroundColor: "#111",
               borderRadius: 24,
               padding: 22,
               borderWidth: 1,
-              borderColor: 'rgba(255,255,255,0.06)',
-              flexDirection: 'row',
-              alignItems: 'center',
+              borderColor: "rgba(255,255,255,0.06)",
+              flexDirection: "row",
+              alignItems: "center",
             }}
           >
             <ActivityIndicator size="small" color="#00F5D4" />
 
-            <Text style={{ color: '#777', marginLeft: 12, fontSize: 15 }}>
+            <Text style={{ color: "#777", marginLeft: 12, fontSize: 15 }}>
               Loading passes...
             </Text>
           </View>
@@ -120,20 +135,20 @@ export default function Passes() {
           <View
             style={{
               marginTop: 28,
-              backgroundColor: '#111',
+              backgroundColor: "#111",
               borderRadius: 24,
               padding: 22,
               borderWidth: 1,
-              borderColor: 'rgba(0,245,212,0.15)',
+              borderColor: "rgba(0,245,212,0.15)",
             }}
           >
-            <Text style={{ color: 'white', fontSize: 20, fontWeight: '700' }}>
+            <Text style={{ color: "white", fontSize: 20, fontWeight: "700" }}>
               No passes yet
             </Text>
 
             <Text
               style={{
-                color: '#777',
+                color: "#777",
                 marginTop: 8,
                 fontSize: 14,
                 lineHeight: 20,
@@ -145,60 +160,61 @@ export default function Passes() {
         ) : (
           passes.map((pass) => {
             const daysRemaining = getDaysRemaining(pass.expiryDate);
-            const totalDays = pass.duration || 1;
+            const totalDays = pass.validityDays || 1;
             const usedDays = Math.min(totalDays, totalDays - daysRemaining);
             const progress = Math.min(100, (usedDays / totalDays) * 100);
-            const isActive = Boolean(pass.active ?? pass.isActive) && daysRemaining > 0;
+            const isActive =
+              Boolean(pass.status ?? pass.status) && daysRemaining > 0;
 
             return (
               <View
-                key={pass._id || pass.id}
+                key={pass._id || pass._id}
                 style={{
                   marginTop: 28,
-                  backgroundColor: '#111',
+                  backgroundColor: "#111",
                   borderRadius: 30,
                   padding: 22,
                   borderWidth: 1,
                   borderColor: isActive
-                    ? 'rgba(255,255,255,0.05)'
-                    : 'rgba(255,0,0,0.2)',
+                    ? "rgba(255,255,255,0.05)"
+                    : "rgba(255,0,0,0.2)",
                 }}
               >
                 <View
                   style={{
-                    flexDirection: 'row',
-                    justifyContent: 'space-between',
-                    alignItems: 'center',
+                    flexDirection: "row",
+                    justifyContent: "space-between",
+                    alignItems: "center",
                   }}
                 >
                   <View style={{ flex: 1, paddingRight: 12 }}>
                     <Text
                       numberOfLines={1}
                       style={{
-                        color: 'white',
+                        color: "white",
                         fontSize: 24,
-                        fontWeight: '700',
+                        fontWeight: "700",
                       }}
                     >
-                      {pass.gymName || 'Gym Pass'}
+                      {pass.gymName || "Gym Pass"}
                     </Text>
 
                     <Text
                       style={{
-                        color: '#777',
+                        color: "#777",
                         marginTop: 6,
-                        textTransform: 'capitalize',
+                        textTransform: "capitalize",
                       }}
                     >
-                      {pass.passType || 'day'} pass
+                      {pass.passType || "day"} pass
                     </Text>
                   </View>
 
                   <View
                     style={{
                       backgroundColor: isActive
-                        ? 'rgba(0,245,212,0.12)'
-                        : 'rgba(255,0,0,0.12)',
+                        ? "rgba(0,245,212,0.12)"
+                        : "rgba(255,0,0,0.12)",
                       paddingHorizontal: 16,
                       paddingVertical: 8,
                       borderRadius: 14,
@@ -206,11 +222,11 @@ export default function Passes() {
                   >
                     <Text
                       style={{
-                        color: isActive ? '#00F5D4' : '#FF4D4D',
-                        fontWeight: '700',
+                        color: isActive ? "#00F5D4" : "#FF4D4D",
+                        fontWeight: "700",
                       }}
                     >
-                      {isActive ? 'ACTIVE' : 'EXPIRED'}
+                      {isActive ? "ACTIVE" : "EXPIRED"}
                     </Text>
                   </View>
                 </View>
@@ -218,9 +234,9 @@ export default function Passes() {
                 <View style={{ marginTop: 24 }}>
                   <Text
                     style={{
-                      color: '#00F5D4',
+                      color: "#00F5D4",
                       fontSize: 32,
-                      fontWeight: 'bold',
+                      fontWeight: "bold",
                     }}
                   >
                     ₹{pass.price ?? 0}
@@ -230,16 +246,16 @@ export default function Passes() {
                 <View style={{ marginTop: 28 }}>
                   <View
                     style={{
-                      flexDirection: 'row',
-                      justifyContent: 'space-between',
+                      flexDirection: "row",
+                      justifyContent: "space-between",
                       marginBottom: 12,
                     }}
                   >
-                    <Text style={{ color: 'white', fontWeight: '600' }}>
+                    <Text style={{ color: "white", fontWeight: "600" }}>
                       Days Used
                     </Text>
 
-                    <Text style={{ color: '#777' }}>
+                    <Text style={{ color: "#777" }}>
                       {usedDays} / {totalDays}
                     </Text>
                   </View>
@@ -247,16 +263,16 @@ export default function Passes() {
                   <View
                     style={{
                       height: 8,
-                      backgroundColor: '#1A1A1A',
+                      backgroundColor: "#1A1A1A",
                       borderRadius: 20,
-                      overflow: 'hidden',
+                      overflow: "hidden",
                     }}
                   >
                     <View
                       style={{
                         width: `${progress}%`,
-                        height: '100%',
-                        backgroundColor: isActive ? '#00F5D4' : '#FF4D4D',
+                        height: "100%",
+                        backgroundColor: isActive ? "#00F5D4" : "#FF4D4D",
                         borderRadius: 20,
                       }}
                     />
@@ -264,58 +280,64 @@ export default function Passes() {
 
                   <Text
                     style={{
-                      color: '#777',
+                      color: "#777",
                       marginTop: 14,
                       fontSize: 14,
                     }}
                   >
                     {isActive
                       ? `${daysRemaining} days remaining`
-                      : 'This pass has expired'}
+                      : "This pass has expired"}
                   </Text>
                 </View>
 
                 <TouchableOpacity
                   onPress={() => {
                     if (isActive) {
-                      router.push('/qr-pass');
+                      router.push({
+                        pathname: "/qr-pass",
+                        params: {
+                          passId: pass._id,
+                        },
+                      });
                       return;
                     }
 
                     router.push({
-                      pathname: '/gym-details',
+                      pathname: "/createpass",
                       params: {
-                        gymId: pass.gymId,
-                        gymName: pass.gymName || 'Gym',
+                        placeId: pass._id,
+                        gymName: pass.gymName,
+                        isActive: String(pass.status),
                       },
                     });
                   }}
                   activeOpacity={0.85}
                   style={{
                     marginTop: 30,
-                    backgroundColor: isActive ? '#00F5D4' : '#FF4D4D',
+                    backgroundColor: isActive ? "#f5f500" : "#FF4D4D",
                     paddingVertical: 18,
                     borderRadius: 20,
-                    justifyContent: 'center',
-                    alignItems: 'center',
-                    flexDirection: 'row',
+                    justifyContent: "center",
+                    alignItems: "center",
+                    flexDirection: "row",
                   }}
                 >
                   <Ionicons
-                    name={isActive ? 'qr-code' : 'refresh'}
+                    name={isActive ? "qr-code" : "refresh"}
                     size={18}
-                    color={isActive ? '#050505' : 'white'}
+                    color={isActive ? "#050505" : "white"}
                   />
 
                   <Text
                     style={{
-                      color: isActive ? '#050505' : 'white',
-                      fontWeight: 'bold',
+                      color: isActive ? "#050505" : "white",
+                      fontWeight: "bold",
                       fontSize: 16,
                       marginLeft: 10,
                     }}
                   >
-                    {isActive ? 'Use Pass' : 'Renew Pass'}
+                    {isActive ? "Use Pass" : "Renew Pass"}
                   </Text>
                 </TouchableOpacity>
               </View>

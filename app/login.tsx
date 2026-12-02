@@ -63,7 +63,7 @@ export default function Login() {
           duration: 1800,
           useNativeDriver: true,
         }),
-      ])
+      ]),
     ).start();
   }, []);
 
@@ -100,7 +100,7 @@ export default function Login() {
         backgroundColor: "#050505",
         justifyContent: "center",
         alignItems: "center",
-        paddingHorizontal: 24,
+        // paddingHorizontal: 24,
       }}
     >
       {/* BACKGROUND GLOW */}
@@ -223,10 +223,8 @@ export default function Login() {
             borderRadius: 22,
             paddingHorizontal: 18,
             paddingVertical: 16,
-
             flexDirection: "row",
             alignItems: "center",
-
             borderWidth: 1,
             borderColor: "rgba(255,255,255,0.05)",
           }}
@@ -257,10 +255,8 @@ export default function Login() {
             marginTop: 32,
             paddingVertical: 18,
             borderRadius: 22,
-
             justifyContent: "center",
             alignItems: "center",
-
             flexDirection: "row",
           }}
         >
@@ -286,15 +282,11 @@ export default function Login() {
             marginTop: 18,
             paddingVertical: 18,
             borderRadius: 22,
-
             justifyContent: "center",
             alignItems: "center",
-
             flexDirection: "row",
-
             borderWidth: 1,
             borderColor: "rgba(0,245,212,0.25)",
-
             backgroundColor: "rgba(0,245,212,0.06)",
           }}
         >
