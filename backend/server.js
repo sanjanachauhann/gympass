@@ -7,7 +7,7 @@ import { webcrypto } from "node:crypto";
 import authRoutes from "./routes/auth.js";
 import gymRoutes from "./routes/gym.js";
 import passRoutes from "./routes/pass.js";
-import paymentRoutes from "./routes/paymentRoutes.js";
+// import paymentRoutes from "./routes/paymentRoutes.js";
 
 dotenv.config();
 
@@ -38,7 +38,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/gym", gymRoutes);
 app.use("/api/pass", passRoutes);
 
-app.use("/api/payment", paymentRoutes);
+// app.use("/api/payment", paymentRoutes);
 
 if (!MONGO_URI) {
   console.error("MONGO_URI is missing in backend/.env");

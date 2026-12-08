@@ -73,10 +73,6 @@ export default function GymDetails() {
 
   const [selectedPlanId, setSelectedPlanId] = useState<string | null>(null);
 
-  // const selectedPass = useMemo(
-  //   () => passOptions.find((plan) => plan.gymId === selectedPlanId),
-  //   [passOptions, selectedPlanId],
-  // );
   const [selectedPass, setSelectedPass] = useState<PassOption | null>(null);
   console.log("selected pass is ", selectedPass);
 
