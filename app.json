@@ -19,10 +19,9 @@
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "permissions": [
-        "android.permission.RECORD_AUDIO"
-      ],
-      "package": "com.sanjanachauhann1.gympass"
+      "permissions": ["android.permission.RECORD_AUDIO"],
+      "package": "com.sanjanachauhann1.gympass",
+      "config": { "googleMaps": { "apiKey": "GOOGLE_MAPS_API_KEY" } }
     },
     "web": {
       "output": "static",
@@ -57,7 +56,8 @@
             }
           }
         }
-      ]
+      ],
+      "expo-build-properties"
     ],
     "experiments": {
       "typedRoutes": true,

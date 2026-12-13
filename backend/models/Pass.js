@@ -55,6 +55,14 @@ const passSchema = new mongoose.Schema(
       enum: ["ACTIVE", "EXPIRED", "CANCELLED"],
       default: "ACTIVE",
     },
+
+    // Payment order that created this pass. Prevents duplicate passes per payment.
+    paymentOrderId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "PaymentOrder",
+      unique: true,
+      sparse: true,
+    },
   },
   {
     timestamps: true,

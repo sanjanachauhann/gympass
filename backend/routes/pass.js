@@ -39,16 +39,29 @@ const buildExpiryDate = (duration) => {
   return expiry;
 };
 
+// const markExpiredPasses = async (memberId) => {
+//   await Pass.updateMany(
+//     {
+//       memberId,
+//       expiryDate: { $lt: new Date() },
+//       $or: [{ active: true }, { isActive: true }],
+//     },
+//     {
+//       active: false,
+//       isActive: false,
+//     },
+//   );
+// };
+
 const markExpiredPasses = async (memberId) => {
   await Pass.updateMany(
     {
       memberId,
+      status: "ACTIVE",
       expiryDate: { $lt: new Date() },
-      $or: [{ active: true }, { isActive: true }],
     },
     {
-      active: false,
-      isActive: false,
+      $set: { status: "EXPIRED" },
     },
   );
 };
@@ -205,53 +218,58 @@ const resolveGym = async ({ gymId, gymName }) => {
 //   }
 // });
 
+// router.post("/buy", authMiddleware, async (req, res) => {
+//   try {
+//     const { gymId, passType } = req.body;
+
+//     const gym = await Gym.findById(gymId);
+
+//     if (!gym) {
+//       return res.status(404).json({
+//         message: "Gym not found",
+//       });
+//     }
+
+//     const price = gym.passes?.[passType];
+
+//     if (price == null) {
+//       return res.status(400).json({
+//         message: "Invalid pass type",
+//       });
+//     }
+
+//     const validityMap = {
+//       daily: 1,
+//       weekly: 7,
+//       monthly: 30,
+//       yearly: 365,
+//     };
+
+//     const validityDays = validityMap[passType];
+
+//     const pass = await Pass.create({
+//       memberId: req.user.id,
+//       gymId: gym._id,
+//       gymName: gym.gymName,
+//       passType,
+//       validityDays,
+//       price,
+//       expiryDate: buildExpiryDate(validityDays),
+//     });
+
+//     res.json(pass);
+//   } catch (error) {
+//     console.log(error);
+
+//     res.status(500).json({
+//       message: "Server error",
+//     });
+//   }
+// });
 router.post("/buy", authMiddleware, async (req, res) => {
-  try {
-    const { gymId, passType } = req.body;
-
-    const gym = await Gym.findById(gymId);
-
-    if (!gym) {
-      return res.status(404).json({
-        message: "Gym not found",
-      });
-    }
-
-    const price = gym.passes?.[passType];
-
-    if (price == null) {
-      return res.status(400).json({
-        message: "Invalid pass type",
-      });
-    }
-
-    const validityMap = {
-      daily: 1,
-      weekly: 7,
-      monthly: 30,
-      yearly: 365,
-    };
-
-    const validityDays = validityMap[passType];
-
-    const pass = await Pass.create({
-      memberId: req.user.id,
-      gymId: gym._id,
-      gymName: gym.gymName,
-      passType,
-      validityDays,
-      price,
-      expiryDate: buildExpiryDate(validityDays),
-    });
-
-    res.json(pass);
-  } catch (error) {
-    console.log(error);
-
-    res.status(500).json({
-      message: "Server error",
-    });
-  }
+  return res.status(410).json({
+    message: "Direct pass creation is disabled. Complete payment first.",
+  });
 });
 
 // GET ACTIVE PASSES
@@ -262,7 +280,9 @@ router.get("/active", authMiddleware, async (req, res) => {
     const passes = await Pass.find({
       memberId: req.user.id,
 
-      active: true,
+      // active: true,
+      status: "ACTIVE",
+      expiryDate: { $gte: new Date() },
     }).sort({
       createdAt: -1,
     });

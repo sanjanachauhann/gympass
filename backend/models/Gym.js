@@ -30,27 +30,31 @@ const gymSchema = new mongoose.Schema(
     },
 
     passes: {
-      daily: {
-        type: Number,
-        default: 0,
-      },
-      weekly: {
-        type: Number,
-        default: 0,
-      },
-      monthly: {
-        type: Number,
-        default: 0,
-      },
-      yearly: {
-        type: Number,
-        default: 0,
-      },
+      daily: { type: Number, default: 0 },
+      weekly: { type: Number, default: 0 },
+      monthly: { type: Number, default: 0 },
+      yearly: { type: Number, default: 0 },
     },
 
     photos: {
       type: [String],
       default: [],
+    },
+
+    cashfreeVendorId: {
+      type: String,
+      default: null,
+      index: true,
+    },
+
+    payoutAccountStatus: {
+      type: String,
+      default: "NOT_CONNECTED",
+    },
+
+    razorpayAccountStatus: {
+      type: String,
+      default: "NOT_CONNECTED",
     },
   },
   {
