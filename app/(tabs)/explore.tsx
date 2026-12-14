@@ -15,6 +15,8 @@ import {
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useLocationStore } from "../../store/locationStore";
 
+const API_BASE_URL = `${process.env.EXPO_PUBLIC_API_BASE_URL}:${process.env.EXPO_PUBLIC_PORT}/api`;
+
 type PlaceSuggestion = {
   description: string;
   place_id: string;
@@ -35,6 +37,7 @@ type Gym = {
   isOpen?: boolean;
   photos?: string[];
   passes?: string[];
+  isAffiliated?: boolean;
 };
 
 type SavedLocation = {
@@ -155,7 +158,7 @@ export default function GymDetails() {
 
       console.log("Google gyms:", data);
 
-      const gyms =
+      const googleGyms =
         data.results?.map((place: any) => ({
           id: place.place_id,
           placeId: place.place_id,
@@ -163,8 +166,30 @@ export default function GymDetails() {
           address: place.vicinity,
           rating: place.rating,
           isOpen: place.opening_hours?.open_now,
-          dailyPrice: 199, // temporary until you connect your DB
         })) || [];
+
+      let affiliated: Record<string, { dailyPrice: number | null }> = {};
+
+      try {
+        const ids = googleGyms.map((g: Gym) => g.placeId).join(",");
+        const res = await fetch(
+          `${API_BASE_URL}/gym/affiliated?placeIds=${encodeURIComponent(ids)}`,
+        );
+        if (res.ok) affiliated = await res.json();
+      } catch (e) {
+        console.log("Affiliation check failed:", e);
+      }
+
+      const gyms = googleGyms
+        .map((g: Gym) => ({
+          ...g,
+          isAffiliated: !!affiliated[g.placeId],
+          dailyPrice: affiliated[g.placeId]?.dailyPrice ?? undefined,
+        }))
+        .sort(
+          (a: Gym, b: Gym) => Number(b.isAffiliated) - Number(a.isAffiliated),
+        );
+
       setGymsNearby(gyms);
     } catch (error) {
       // console.log("Failed to fetch gyms:", error);
@@ -731,9 +756,23 @@ export default function GymDetails() {
           </View>
         ) : (
           filteredGyms.map((gym) => (
+            // <TouchableOpacity
+            //   key={gym.id || gym.id}
+            //   onPress={() => openGymDetails(gym)}
+            //   activeOpacity={0.85}
+            //   style={{
+            //     marginTop: 22,
+            //     backgroundColor: "#111",
+            //     borderRadius: 28,
+            //     padding: 20,
+            //     borderWidth: 1,
+            //     borderColor: "rgba(255,255,255,0.04)",
+            //   }}
+            // >
             <TouchableOpacity
-              key={gym.id || gym.id}
-              onPress={() => openGymDetails(gym)}
+              key={gym.id}
+              onPress={gym.isAffiliated ? () => openGymDetails(gym) : undefined}
+              disabled={!gym.isAffiliated}
               activeOpacity={0.85}
               style={{
                 marginTop: 22,
@@ -742,6 +781,7 @@ export default function GymDetails() {
                 padding: 20,
                 borderWidth: 1,
                 borderColor: "rgba(255,255,255,0.04)",
+                opacity: gym.isAffiliated ? 1 : 0.6,
               }}
             >
               {/* TOP */}
@@ -798,7 +838,7 @@ export default function GymDetails() {
               </View>
 
               {/* PRICE */}
-              <View
+              {/* <View
                 style={{
                   marginTop: 22,
                   flexDirection: "row",
@@ -824,7 +864,46 @@ export default function GymDetails() {
                 >
                   / daily pass
                 </Text>
-              </View>
+              </View> */}
+              {gym.isAffiliated ? (
+                <View
+                  style={{
+                    marginTop: 22,
+                    flexDirection: "row",
+                    alignItems: "flex-end",
+                  }}
+                >
+                  <Text
+                    style={{
+                      color: "#00F5D4",
+                      fontSize: 30,
+                      fontWeight: "bold",
+                    }}
+                  >
+                    ₹{gym.dailyPrice ?? "--"}
+                  </Text>
+                  <Text
+                    style={{ color: "#777", marginLeft: 8, marginBottom: 4 }}
+                  >
+                    / daily pass
+                  </Text>
+                </View>
+              ) : (
+                <View
+                  style={{
+                    marginTop: 22,
+                    alignSelf: "flex-start",
+                    backgroundColor: "rgba(255,255,255,0.06)",
+                    paddingHorizontal: 14,
+                    paddingVertical: 8,
+                    borderRadius: 14,
+                  }}
+                >
+                  <Text style={{ color: "#999", fontWeight: "600" }}>
+                    Not on GymPass yet
+                  </Text>
+                </View>
+              )}
             </TouchableOpacity>
           ))
         )}

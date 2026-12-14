@@ -180,4 +180,40 @@ router.get("/place/:placeId", async (req, res) => {
   }
 });
 
+// GET /api/gym/affiliated?placeIds=a,b,c
+// Returns { [placeId]: { gymId, gymName, dailyPrice } } for gyms that can take payments.
+router.get("/affiliated", async (req, res) => {
+  try {
+    const placeIds = String(req.query.placeIds || "")
+      .split(",")
+      .map((id) => id.trim())
+      .filter(Boolean)
+      .slice(0, 60);
+
+    if (placeIds.length === 0) return res.json({});
+
+    const gyms = await Gym.find({
+      placeId: { $in: placeIds },
+      cashfreeVendorId: { $nin: [null, ""] },
+      payoutAccountStatus: "ACTIVE",
+    })
+      .select("placeId gymName passes")
+      .lean();
+
+    const result = {};
+    for (const gym of gyms) {
+      result[gym.placeId] = {
+        gymId: String(gym._id),
+        gymName: gym.gymName,
+        dailyPrice: gym.passes?.daily || null,
+      };
+    }
+
+    res.json(result);
+  } catch (error) {
+    console.log(error);
+    res.status(500).json({ message: "Server error" });
+  }
+});
+
 export default router;
