@@ -7,11 +7,10 @@ import { useEffect, useState } from "react";
 import {
   Alert,
   ScrollView,
-  Text,
-  TextInput,
   TouchableOpacity,
   View,
 } from "react-native";
+import { Text, TextInput } from "@/components/ui/AppText";
 import { SafeAreaView } from "react-native-safe-area-context";
 import {
   deleteAccount,
@@ -116,7 +115,7 @@ export default function Profile() {
     <ScrollView
       style={{
         flex: 1,
-        backgroundColor: "#050505",
+        backgroundColor: "#E9F0ED",
       }}
       showsVerticalScrollIndicator={false}
     >
@@ -125,7 +124,7 @@ export default function Profile() {
         <View style={{ marginTop: 10 }}>
           <Text
             style={{
-              color: "white",
+              color: "#111315",
               fontSize: 34,
               fontWeight: "bold",
             }}
@@ -135,7 +134,7 @@ export default function Profile() {
 
           <Text
             style={{
-              color: "#777",
+              color: "#66736E",
               marginTop: 8,
               fontSize: 15,
             }}
@@ -148,11 +147,11 @@ export default function Profile() {
         <View
           style={{
             marginTop: 30,
-            backgroundColor: "#111",
+            backgroundColor: "#FFFFFF",
             borderRadius: 32,
             padding: 24,
             borderWidth: 1,
-            borderColor: "rgba(255,255,255,0.05)",
+            borderColor: "rgba(17,19,21,0.07)",
           }}
         >
           {/* PROFILE TOP */}
@@ -170,19 +169,19 @@ export default function Profile() {
                 borderRadius: 45,
                 overflow: "hidden",
                 borderWidth: 2,
-                borderColor: "#00F5D4",
+                borderColor: "#111315",
                 justifyContent: "center",
                 alignItems: "center",
               }}
             >
-              <Ionicons name="person" size={40} color="#00F5D4" />
+              <Ionicons name="person" size={40} color="#111315" />
             </View>
 
             {/* USER INFO */}
             <View style={{ marginLeft: 18 }}>
               <Text
                 style={{
-                  color: "white",
+                  color: "#111315",
                   fontSize: 24,
                   fontWeight: "700",
                 }}
@@ -192,7 +191,7 @@ export default function Profile() {
 
               <Text
                 style={{
-                  color: "#777",
+                  color: "#66736E",
                   marginTop: 6,
                   fontSize: 14,
                 }}
@@ -204,7 +203,7 @@ export default function Profile() {
                 activeOpacity={0.85}
                 style={{
                   marginTop: 14,
-                  backgroundColor: "rgba(0,245,212,0.12)",
+                  backgroundColor: "#D9EAE4",
                   paddingHorizontal: 14,
                   paddingVertical: 10,
                   borderRadius: 16,
@@ -214,11 +213,11 @@ export default function Profile() {
                 }}
                 onPress={changePhoto}
               >
-                <Ionicons name="camera" size={16} color="#00F5D4" />
+                <Ionicons name="camera" size={16} color="#111315" />
 
                 <Text
                   style={{
-                    color: "#00F5D4",
+                    color: "#111315",
                     fontWeight: "600",
                     marginLeft: 8,
                   }}
@@ -232,7 +231,7 @@ export default function Profile() {
                 activeOpacity={0.85}
                 style={{
                   marginTop: 12,
-                  backgroundColor: "rgba(255,77,77,0.12)",
+                  backgroundColor: "#FBE9E5",
                   paddingHorizontal: 14,
                   paddingVertical: 10,
                   borderRadius: 16,
@@ -240,14 +239,14 @@ export default function Profile() {
                   alignItems: "center",
                   alignSelf: "flex-start",
                   borderWidth: 1,
-                  borderColor: "rgba(255,77,77,0.15)",
+                  borderColor: "rgba(194,80,63,0.30)",
                 }}
               >
-                <Ionicons name="log-out-outline" size={16} color="#FF4D4D" />
+                <Ionicons name="log-out-outline" size={16} color="#C2503F" />
 
                 <Text
                   style={{
-                    color: "#FF4D4D",
+                    color: "#C2503F",
                     fontWeight: "600",
                     marginLeft: 8,
                   }}
@@ -263,7 +262,7 @@ export default function Profile() {
             <View style={{ marginBottom: 24 }}>
               <Text
                 style={{
-                  color: "#777",
+                  color: "#66736E",
                   marginBottom: 10,
                   fontSize: 14,
                 }}
@@ -273,7 +272,7 @@ export default function Profile() {
 
               <View
                 style={{
-                  backgroundColor: "#181818",
+                  backgroundColor: "#EFF5F2",
                   borderRadius: 18,
                   paddingHorizontal: 18,
                   paddingVertical: 16,
@@ -281,16 +280,16 @@ export default function Profile() {
                   alignItems: "center",
                 }}
               >
-                <Ionicons name="person-outline" size={20} color="#00F5D4" />
+                <Ionicons name="person-outline" size={20} color="#111315" />
 
                 <TextInput
                   value={name}
                   onChangeText={setName}
                   placeholder="Enter name"
-                  placeholderTextColor="#777"
+                  placeholderTextColor="#66736E"
                   style={{
                     flex: 1,
-                    color: "white",
+                    color: "#111315",
                     marginLeft: 14,
                     fontSize: 16,
                   }}
@@ -302,7 +301,7 @@ export default function Profile() {
             <View style={{ marginBottom: 24 }}>
               <Text
                 style={{
-                  color: "#777",
+                  color: "#66736E",
                   marginBottom: 10,
                   fontSize: 14,
                 }}
@@ -312,7 +311,7 @@ export default function Profile() {
 
               <View
                 style={{
-                  backgroundColor: "#181818",
+                  backgroundColor: "#EFF5F2",
                   borderRadius: 18,
                   paddingHorizontal: 18,
                   paddingVertical: 16,
@@ -320,17 +319,17 @@ export default function Profile() {
                   alignItems: "center",
                 }}
               >
-                <Ionicons name="mail-outline" size={20} color="#00F5D4" />
+                <Ionicons name="mail-outline" size={20} color="#111315" />
 
                 <TextInput
                   value={email}
                   onChangeText={setEmail}
                   placeholder="Enter email"
-                  placeholderTextColor="#777"
+                  placeholderTextColor="#66736E"
                   keyboardType="email-address"
                   style={{
                     flex: 1,
-                    color: "white",
+                    color: "#111315",
                     marginLeft: 14,
                     fontSize: 16,
                   }}
@@ -342,7 +341,7 @@ export default function Profile() {
             <View>
               <Text
                 style={{
-                  color: "#777",
+                  color: "#66736E",
                   marginBottom: 10,
                   fontSize: 14,
                 }}
@@ -352,7 +351,7 @@ export default function Profile() {
 
               <View
                 style={{
-                  backgroundColor: "#181818",
+                  backgroundColor: "#EFF5F2",
                   borderRadius: 18,
                   paddingHorizontal: 18,
                   paddingVertical: 16,
@@ -360,17 +359,17 @@ export default function Profile() {
                   alignItems: "center",
                 }}
               >
-                <Ionicons name="call-outline" size={20} color="#00F5D4" />
+                <Ionicons name="call-outline" size={20} color="#111315" />
 
                 <TextInput
                   value={phone}
                   onChangeText={setPhone}
                   placeholder="Enter phone"
-                  placeholderTextColor="#777"
+                  placeholderTextColor="#66736E"
                   keyboardType="phone-pad"
                   style={{
                     flex: 1,
-                    color: "white",
+                    color: "#111315",
                     marginLeft: 14,
                     fontSize: 16,
                   }}
@@ -384,7 +383,7 @@ export default function Profile() {
             activeOpacity={0.85}
             style={{
               marginTop: 34,
-              backgroundColor: "#00F5D4",
+              backgroundColor: "#111315",
               paddingVertical: 18,
               borderRadius: 22,
               justifyContent: "center",
@@ -393,11 +392,11 @@ export default function Profile() {
             }}
             onPress={saveProfile}
           >
-            <Ionicons name="save-outline" size={20} color="#050505" />
+            <Ionicons name="save-outline" size={20} color="#FFFFFF" />
 
             <Text
               style={{
-                color: "#050505",
+                color: "#FFFFFF",
                 fontWeight: "bold",
                 fontSize: 16,
                 marginLeft: 10,
@@ -412,22 +411,22 @@ export default function Profile() {
             activeOpacity={0.85}
             style={{
               marginTop: 18,
-              backgroundColor: "rgba(255,0,0,0.12)",
+              backgroundColor: "#FBE9E5",
               paddingVertical: 18,
               borderRadius: 22,
               justifyContent: "center",
               alignItems: "center",
               flexDirection: "row",
               borderWidth: 1,
-              borderColor: "rgba(255,0,0,0.15)",
+              borderColor: "rgba(194,80,63,0.30)",
             }}
             onPress={handleDeleteAccount}
           >
-            <Ionicons name="trash-outline" size={20} color="#FF4D4D" />
+            <Ionicons name="trash-outline" size={20} color="#C2503F" />
 
             <Text
               style={{
-                color: "#FF4D4D",
+                color: "#C2503F",
                 fontWeight: "bold",
                 fontSize: 16,
                 marginLeft: 10,

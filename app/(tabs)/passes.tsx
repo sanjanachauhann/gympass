@@ -4,10 +4,10 @@ import { useCallback, useState } from "react";
 import {
   ActivityIndicator,
   ScrollView,
-  Text,
   TouchableOpacity,
   View,
 } from "react-native";
+import { Text } from "@/components/ui/AppText";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { getPasses } from "../../backend/middleware/passMiddleware";
 
@@ -85,7 +85,7 @@ export default function Passes() {
     <ScrollView
       style={{
         flex: 1,
-        backgroundColor: "#050505",
+        backgroundColor: "#E9F0ED",
       }}
       showsVerticalScrollIndicator={false}
     >
@@ -93,7 +93,7 @@ export default function Passes() {
         <View style={{ marginTop: 10 }}>
           <Text
             style={{
-              color: "white",
+              color: "#111315",
               fontSize: 34,
               fontWeight: "bold",
             }}
@@ -103,7 +103,7 @@ export default function Passes() {
 
           <Text
             style={{
-              color: "#777",
+              color: "#66736E",
               marginTop: 8,
               fontSize: 15,
             }}
@@ -116,18 +116,18 @@ export default function Passes() {
           <View
             style={{
               marginTop: 28,
-              backgroundColor: "#111",
+              backgroundColor: "#FFFFFF",
               borderRadius: 24,
               padding: 22,
               borderWidth: 1,
-              borderColor: "rgba(255,255,255,0.06)",
+              borderColor: "rgba(17,19,21,0.07)",
               flexDirection: "row",
               alignItems: "center",
             }}
           >
-            <ActivityIndicator size="small" color="#00F5D4" />
+            <ActivityIndicator size="small" color="#111315" />
 
-            <Text style={{ color: "#777", marginLeft: 12, fontSize: 15 }}>
+            <Text style={{ color: "#66736E", marginLeft: 12, fontSize: 15 }}>
               Loading passes...
             </Text>
           </View>
@@ -135,20 +135,20 @@ export default function Passes() {
           <View
             style={{
               marginTop: 28,
-              backgroundColor: "#111",
+              backgroundColor: "#FFFFFF",
               borderRadius: 24,
               padding: 22,
               borderWidth: 1,
-              borderColor: "rgba(0,245,212,0.15)",
+              borderColor: "rgba(17,19,21,0.16)",
             }}
           >
-            <Text style={{ color: "white", fontSize: 20, fontWeight: "700" }}>
+            <Text style={{ color: "#111315", fontSize: 20, fontWeight: "700" }}>
               No passes yet
             </Text>
 
             <Text
               style={{
-                color: "#777",
+                color: "#66736E",
                 marginTop: 8,
                 fontSize: 14,
                 lineHeight: 20,
@@ -171,13 +171,13 @@ export default function Passes() {
                 key={pass._id || pass._id}
                 style={{
                   marginTop: 28,
-                  backgroundColor: "#111",
+                  backgroundColor: "#FFFFFF",
                   borderRadius: 30,
                   padding: 22,
                   borderWidth: 1,
                   borderColor: isActive
-                    ? "rgba(255,255,255,0.05)"
-                    : "rgba(255,0,0,0.2)",
+                    ? "rgba(17,19,21,0.07)"
+                    : "rgba(194,80,63,0.30)",
                 }}
               >
                 <View
@@ -191,7 +191,7 @@ export default function Passes() {
                     <Text
                       numberOfLines={1}
                       style={{
-                        color: "white",
+                        color: "#111315",
                         fontSize: 24,
                         fontWeight: "700",
                       }}
@@ -201,7 +201,7 @@ export default function Passes() {
 
                     <Text
                       style={{
-                        color: "#777",
+                        color: "#66736E",
                         marginTop: 6,
                         textTransform: "capitalize",
                       }}
@@ -213,8 +213,8 @@ export default function Passes() {
                   <View
                     style={{
                       backgroundColor: isActive
-                        ? "rgba(0,245,212,0.12)"
-                        : "rgba(255,0,0,0.12)",
+                        ? "#D9EAE4"
+                        : "#FBE9E5",
                       paddingHorizontal: 16,
                       paddingVertical: 8,
                       borderRadius: 14,
@@ -222,7 +222,7 @@ export default function Passes() {
                   >
                     <Text
                       style={{
-                        color: isActive ? "#00F5D4" : "#FF4D4D",
+                        color: isActive ? "#111315" : "#C2503F",
                         fontWeight: "700",
                       }}
                     >
@@ -234,7 +234,7 @@ export default function Passes() {
                 <View style={{ marginTop: 24 }}>
                   <Text
                     style={{
-                      color: "#00F5D4",
+                      color: "#111315",
                       fontSize: 32,
                       fontWeight: "bold",
                     }}
@@ -251,11 +251,11 @@ export default function Passes() {
                       marginBottom: 12,
                     }}
                   >
-                    <Text style={{ color: "white", fontWeight: "600" }}>
+                    <Text style={{ color: "#111315", fontWeight: "600" }}>
                       Days Used
                     </Text>
 
-                    <Text style={{ color: "#777" }}>
+                    <Text style={{ color: "#66736E" }}>
                       {usedDays} / {totalDays}
                     </Text>
                   </View>
@@ -263,7 +263,7 @@ export default function Passes() {
                   <View
                     style={{
                       height: 8,
-                      backgroundColor: "#1A1A1A",
+                      backgroundColor: "#EFF5F2",
                       borderRadius: 20,
                       overflow: "hidden",
                     }}
@@ -272,7 +272,7 @@ export default function Passes() {
                       style={{
                         width: `${progress}%`,
                         height: "100%",
-                        backgroundColor: isActive ? "#00F5D4" : "#FF4D4D",
+                        backgroundColor: isActive ? "#111315" : "#C2503F",
                         borderRadius: 20,
                       }}
                     />
@@ -280,7 +280,7 @@ export default function Passes() {
 
                   <Text
                     style={{
-                      color: "#777",
+                      color: "#66736E",
                       marginTop: 14,
                       fontSize: 14,
                     }}
@@ -315,7 +315,7 @@ export default function Passes() {
                   activeOpacity={0.85}
                   style={{
                     marginTop: 30,
-                    backgroundColor: isActive ? "#f5f500" : "#FF4D4D",
+                    backgroundColor: isActive ? "#111315" : "#C2503F",
                     paddingVertical: 18,
                     borderRadius: 20,
                     justifyContent: "center",
@@ -326,12 +326,12 @@ export default function Passes() {
                   <Ionicons
                     name={isActive ? "qr-code" : "refresh"}
                     size={18}
-                    color={isActive ? "#050505" : "white"}
+                    color={isActive ? "#FFFFFF" : "#111315"}
                   />
 
                   <Text
                     style={{
-                      color: isActive ? "#050505" : "white",
+                      color: isActive ? "#FFFFFF" : "#111315",
                       fontWeight: "bold",
                       fontSize: 16,
                       marginLeft: 10,

@@ -1,10 +1,11 @@
 import { useEffect, useState } from 'react';
 
 import {
-    Text,
-    TouchableOpacity,
-    View,
-} from 'react-native';
+  TouchableOpacity,
+  View,
+} from "react-native";
+import { Text } from "@/components/ui/AppText";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 import MapView, {
     Marker,
@@ -21,6 +22,7 @@ import { useLocationStore } from '../store/locationStore';
 
 
 export default function LocationPicker() {
+  const insets = useSafeAreaInsets();
 
     const { setLocation } =
   useLocationStore();
@@ -119,12 +121,12 @@ export default function LocationPicker() {
         onPress={() => router.back()}
         style={{
           position: 'absolute',
-          top: 60,
+          top: insets.top + 12,
           left: 20,
           width: 50,
           height: 50,
           borderRadius: 25,
-          backgroundColor: 'white',
+          backgroundColor: '#FFFFFF',
           justifyContent:'center',
           alignItems: 'center',
         }}
@@ -140,7 +142,7 @@ export default function LocationPicker() {
       <View
         style={{
           position: 'absolute',
-          bottom: 40,
+          bottom: insets.bottom + 24,
           left: 20,
           right: 20,
         }}
@@ -149,7 +151,7 @@ export default function LocationPicker() {
           onPress={confirmLocation}
           activeOpacity={0.85}
           style={{
-            backgroundColor: '#00F5D4',
+            backgroundColor: '#111315',
             paddingVertical: 18,
             borderRadius: 22,
 
@@ -159,7 +161,7 @@ export default function LocationPicker() {
         >
           <Text
             style={{
-              color: '#050505',
+              color: '#FFFFFF',
               fontWeight: 'bold',
               fontSize: 18,
             }}

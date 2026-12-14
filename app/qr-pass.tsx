@@ -1,6 +1,10 @@
 import { Ionicons } from "@expo/vector-icons";
 import { router, useLocalSearchParams } from "expo-router";
-import { Text, TouchableOpacity, View } from "react-native";
+import {
+  TouchableOpacity,
+  View,
+} from "react-native";
+import { Text } from "@/components/ui/AppText";
 import QRCode from "react-native-qrcode-svg";
 import { SafeAreaView } from "react-native-safe-area-context";
 
@@ -20,7 +24,7 @@ export default function QRPass() {
     <SafeAreaView
       style={{
         flex: 1,
-        backgroundColor: "#050505",
+        backgroundColor: "#E9F0ED",
         padding: 24,
       }}
     >
@@ -33,7 +37,7 @@ export default function QRPass() {
       >
         <Text
           style={{
-            color: "white",
+            color: "#111315",
             fontSize: 28,
             marginBottom: 40,
           }}
@@ -60,7 +64,7 @@ export default function QRPass() {
         onPress={() => router.replace("/(tabs)")}
         activeOpacity={0.85}
         style={{
-          backgroundColor: "#00F5D4",
+          backgroundColor: "#111315",
           paddingVertical: 18,
           borderRadius: 20,
           alignItems: "center",
@@ -68,11 +72,11 @@ export default function QRPass() {
           flexDirection: "row",
         }}
       >
-        <Ionicons name="home" size={20} color="#050505" />
+        <Ionicons name="home" size={20} color="#FFFFFF" />
 
         <Text
           style={{
-            color: "#050505",
+            color: "#FFFFFF",
             fontWeight: "bold",
             marginLeft: 8,
             fontSize: 16,

@@ -5,10 +5,10 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ActivityIndicator,
   Alert,
-  Text,
   TouchableOpacity,
   View,
 } from "react-native";
+import { Text } from "@/components/ui/AppText";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 import {
@@ -207,18 +207,18 @@ export default function Payment() {
       .build();
 
     // const theme = new CFThemeBuilder()
-    //   .setNavigationBarBackgroundColor("#050505")
-    //   .setNavigationBarTextColor("#FFFFFF")
-    //   .setButtonBackgroundColor("#00F5D4")
-    //   .setButtonTextColor("#050505")
-    //   .setPrimaryTextColor("#FFFFFF")
+    //   .setNavigationBarBackgroundColor("#0A0A0B")
+    //   .setNavigationBarTextColor("#F3EEE3")
+    //   .setButtonBackgroundColor("#EDE6D6")
+    //   .setButtonTextColor("#0A0A0B")
+    //   .setPrimaryTextColor("#F3EEE3")
     //   .setSecondaryTextColor("#777777")
     //   .build();
     const theme = new CFThemeBuilder()
-      .setNavigationBarBackgroundColor("#050505")
-      .setNavigationBarTextColor("#FFFFFF")
-      .setButtonBackgroundColor("#00F5D4")
-      .setButtonTextColor("#050505")
+      .setNavigationBarBackgroundColor("#FFFFFF")
+      .setNavigationBarTextColor("#111315")
+      .setButtonBackgroundColor("#111315")
+      .setButtonTextColor("#FFFFFF")
       .setPrimaryTextColor("#111111")
       .setSecondaryTextColor("#666666")
       .build();
@@ -312,7 +312,7 @@ export default function Payment() {
     <SafeAreaView
       style={{
         flex: 1,
-        backgroundColor: "#050505",
+        backgroundColor: "#E9F0ED",
         padding: 20,
       }}
     >
@@ -323,18 +323,18 @@ export default function Payment() {
           width: 46,
           height: 46,
           borderRadius: 23,
-          backgroundColor: "#111",
+          backgroundColor: "#FFFFFF",
           alignItems: "center",
           justifyContent: "center",
         }}
       >
-        <Ionicons name="chevron-back" size={24} color="white" />
+        <Ionicons name="chevron-back" size={24} color="#111315" />
       </TouchableOpacity>
 
       <View style={{ marginTop: 32 }}>
         <Text
           style={{
-            color: "white",
+            color: "#111315",
             fontSize: 34,
             fontWeight: "bold",
           }}
@@ -344,7 +344,7 @@ export default function Payment() {
 
         <Text
           style={{
-            color: "#777",
+            color: "#66736E",
             marginTop: 8,
             fontSize: 15,
           }}
@@ -356,11 +356,11 @@ export default function Payment() {
       <View
         style={{
           marginTop: 34,
-          backgroundColor: "#111",
+          backgroundColor: "#FFFFFF",
           borderRadius: 28,
           padding: 22,
           borderWidth: 1,
-          borderColor: "rgba(0,245,212,0.16)",
+          borderColor: "rgba(17,19,21,0.16)",
         }}
       >
         <View
@@ -368,17 +368,17 @@ export default function Payment() {
             width: 54,
             height: 54,
             borderRadius: 27,
-            backgroundColor: "rgba(0,245,212,0.12)",
+            backgroundColor: "#D9EAE4",
             alignItems: "center",
             justifyContent: "center",
           }}
         >
-          <Ionicons name="fitness" size={25} color="#00F5D4" />
+          <Ionicons name="fitness" size={25} color="#111315" />
         </View>
 
         <Text
           style={{
-            color: "white",
+            color: "#111315",
             fontSize: 24,
             fontWeight: "bold",
             marginTop: 20,
@@ -387,7 +387,7 @@ export default function Payment() {
           {gymName}
         </Text>
 
-        <Text style={{ color: "#777", marginTop: 8, fontSize: 15 }}>
+        <Text style={{ color: "#66736E", marginTop: 8, fontSize: 15 }}>
           {passType.charAt(0).toUpperCase() + passType.slice(1)} pass
         </Text>
 
@@ -396,17 +396,17 @@ export default function Payment() {
             marginTop: 28,
             paddingTop: 22,
             borderTopWidth: 1,
-            borderTopColor: "rgba(255,255,255,0.08)",
+            borderTopColor: "rgba(17,19,21,0.07)",
             flexDirection: "row",
             justifyContent: "space-between",
             alignItems: "center",
           }}
         >
-          <Text style={{ color: "#777", fontSize: 15 }}>Pass price</Text>
+          <Text style={{ color: "#66736E", fontSize: 15 }}>Pass price</Text>
 
           <Text
             style={{
-              color: "#00F5D4",
+              color: "#111315",
               fontSize: 30,
               fontWeight: "bold",
             }}
@@ -422,7 +422,7 @@ export default function Payment() {
         onPress={handlePay}
         disabled={isPaying}
         style={{
-          backgroundColor: isPaying ? "#1A1A1A" : "#00F5D4",
+          backgroundColor: isPaying ? "#EFF5F2" : "#111315",
           paddingVertical: 18,
           borderRadius: 20,
           alignItems: "center",
@@ -431,14 +431,14 @@ export default function Payment() {
         }}
       >
         {isPaying ? (
-          <ActivityIndicator color="#777" />
+          <ActivityIndicator color="#66736E" />
         ) : (
-          <Ionicons name="card-outline" size={20} color="#050505" />
+          <Ionicons name="card-outline" size={20} color="#FFFFFF" />
         )}
 
         <Text
           style={{
-            color: isPaying ? "#777" : "#050505",
+            color: isPaying ? "#66736E" : "#FFFFFF",
             fontWeight: "bold",
             marginLeft: 8,
             fontSize: 16,
@@ -528,7 +528,7 @@ export default function Payment() {
 //     <SafeAreaView
 //       style={{
 //         flex: 1,
-//         backgroundColor: "#050505",
+//         backgroundColor: "#0A0A0B",
 //         padding: 20,
 //       }}
 //     >
@@ -538,18 +538,18 @@ export default function Payment() {
 //           width: 46,
 //           height: 46,
 //           borderRadius: 23,
-//           backgroundColor: "#111",
+//           backgroundColor: "#111113",
 //           alignItems: "center",
 //           justifyContent: "center",
 //         }}
 //       >
-//         <Ionicons name="chevron-back" size={24} color="white" />
+//         <Ionicons name="chevron-back" size={24} color="#F3EEE3" />
 //       </TouchableOpacity>
 
 //       <View style={{ marginTop: 32 }}>
 //         <Text
 //           style={{
-//             color: "white",
+//             color: "#F3EEE3",
 //             fontSize: 34,
 //             fontWeight: "bold",
 //           }}
@@ -559,7 +559,7 @@ export default function Payment() {
 
 //         <Text
 //           style={{
-//             color: "#777",
+//             color: "#9A958A",
 //             marginTop: 8,
 //             fontSize: 15,
 //           }}
@@ -571,11 +571,11 @@ export default function Payment() {
 //       <View
 //         style={{
 //           marginTop: 34,
-//           backgroundColor: "#111",
+//           backgroundColor: "#111113",
 //           borderRadius: 28,
 //           padding: 22,
 //           borderWidth: 1,
-//           borderColor: "rgba(0,245,212,0.16)",
+//           borderColor: "rgba(237,230,214,0.16)",
 //         }}
 //       >
 //         <View
@@ -583,17 +583,17 @@ export default function Payment() {
 //             width: 54,
 //             height: 54,
 //             borderRadius: 27,
-//             backgroundColor: "rgba(0,245,212,0.12)",
+//             backgroundColor: "rgba(237,230,214,0.12)",
 //             alignItems: "center",
 //             justifyContent: "center",
 //           }}
 //         >
-//           <Ionicons name="fitness" size={25} color="#00F5D4" />
+//           <Ionicons name="fitness" size={25} color="#EDE6D6" />
 //         </View>
 
 //         <Text
 //           style={{
-//             color: "white",
+//             color: "#F3EEE3",
 //             fontSize: 24,
 //             fontWeight: "bold",
 //             marginTop: 20,
@@ -604,7 +604,7 @@ export default function Payment() {
 
 //         <Text
 //           style={{
-//             color: "#777",
+//             color: "#9A958A",
 //             marginTop: 8,
 //             fontSize: 15,
 //           }}
@@ -617,17 +617,17 @@ export default function Payment() {
 //             marginTop: 28,
 //             paddingTop: 22,
 //             borderTopWidth: 1,
-//             borderTopColor: "rgba(255,255,255,0.08)",
+//             borderTopColor: "rgba(237,230,214,0.12)",
 //             flexDirection: "row",
 //             justifyContent: "space-between",
 //             alignItems: "center",
 //           }}
 //         >
-//           <Text style={{ color: "#777", fontSize: 15 }}>Pass price</Text>
+//           <Text style={{ color: "#9A958A", fontSize: 15 }}>Pass price</Text>
 
 //           <Text
 //             style={{
-//               color: "#00F5D4",
+//               color: "#EDE6D6",
 //               fontSize: 30,
 //               fontWeight: "bold",
 //             }}
@@ -643,7 +643,7 @@ export default function Payment() {
 //         onPress={createMyPass}
 //         disabled={isCreating}
 //         style={{
-//           backgroundColor: isCreating ? "#1A1A1A" : "#00F5D4",
+//           backgroundColor: isCreating ? "#18181A" : "#EDE6D6",
 //           paddingVertical: 18,
 //           borderRadius: 20,
 //           alignItems: "center",
@@ -652,14 +652,14 @@ export default function Payment() {
 //         }}
 //       >
 //         {isCreating ? (
-//           <ActivityIndicator color="#777" />
+//           <ActivityIndicator color="#9A958A" />
 //         ) : (
-//           <Ionicons name="qr-code" size={20} color="#050505" />
+//           <Ionicons name="qr-code" size={20} color="#0A0A0B" />
 //         )}
 
 //         <Text
 //           style={{
-//             color: isCreating ? "#777" : "#050505",
+//             color: isCreating ? "#9A958A" : "#0A0A0B",
 //             fontWeight: "bold",
 //             marginLeft: 8,
 //             fontSize: 16,
@@ -758,7 +758,7 @@ export default function Payment() {
 // // //     <SafeAreaView
 // // //       style={{
 // // //         flex: 1,
-// // //         backgroundColor: "#050505",
+// // //         backgroundColor: "#0A0A0B",
 // // //         padding: 20,
 // // //       }}
 // // //     >
@@ -769,20 +769,20 @@ export default function Payment() {
 // // //           width: 46,
 // // //           height: 46,
 // // //           borderRadius: 23,
-// // //           backgroundColor: "#111",
+// // //           backgroundColor: "#111113",
 // // //           alignItems: "center",
 // // //           justifyContent: "center",
 // // //           borderWidth: 1,
-// // //           borderColor: "rgba(255,255,255,0.06)",
+// // //           borderColor: "rgba(237,230,214,0.09)",
 // // //         }}
 // // //       >
-// // //         <Ionicons name="chevron-back" size={24} color="white" />
+// // //         <Ionicons name="chevron-back" size={24} color="#F3EEE3" />
 // // //       </TouchableOpacity>
 
 // // //       <View style={{ marginTop: 32 }}>
 // // //         <Text
 // // //           style={{
-// // //             color: "white",
+// // //             color: "#F3EEE3",
 // // //             fontSize: 34,
 // // //             fontWeight: "bold",
 // // //           }}
@@ -792,7 +792,7 @@ export default function Payment() {
 
 // // //         <Text
 // // //           style={{
-// // //             color: "#777",
+// // //             color: "#9A958A",
 // // //             marginTop: 8,
 // // //             fontSize: 15,
 // // //           }}
@@ -804,11 +804,11 @@ export default function Payment() {
 // // //       <View
 // // //         style={{
 // // //           marginTop: 34,
-// // //           backgroundColor: "#111",
+// // //           backgroundColor: "#111113",
 // // //           borderRadius: 28,
 // // //           padding: 22,
 // // //           borderWidth: 1,
-// // //           borderColor: "rgba(0,245,212,0.16)",
+// // //           borderColor: "rgba(237,230,214,0.16)",
 // // //         }}
 // // //       >
 // // //         <View
@@ -816,18 +816,18 @@ export default function Payment() {
 // // //             width: 54,
 // // //             height: 54,
 // // //             borderRadius: 27,
-// // //             backgroundColor: "rgba(0,245,212,0.12)",
+// // //             backgroundColor: "rgba(237,230,214,0.12)",
 // // //             alignItems: "center",
 // // //             justifyContent: "center",
 // // //           }}
 // // //         >
-// // //           <Ionicons name="fitness" size={25} color="#00F5D4" />
+// // //           <Ionicons name="fitness" size={25} color="#EDE6D6" />
 // // //         </View>
 
 // // //         <Text
 // // //           numberOfLines={1}
 // // //           style={{
-// // //             color: "white",
+// // //             color: "#F3EEE3",
 // // //             fontSize: 24,
 // // //             fontWeight: "bold",
 // // //             marginTop: 20,
@@ -838,7 +838,7 @@ export default function Payment() {
 
 // // //         <Text
 // // //           style={{
-// // //             color: "#777",
+// // //             color: "#9A958A",
 // // //             marginTop: 8,
 // // //             fontSize: 15,
 // // //             textTransform: "capitalize",
@@ -852,7 +852,7 @@ export default function Payment() {
 // // //             marginTop: 28,
 // // //             paddingTop: 22,
 // // //             borderTopWidth: 1,
-// // //             borderTopColor: "rgba(255,255,255,0.08)",
+// // //             borderTopColor: "rgba(237,230,214,0.12)",
 // // //             flexDirection: "row",
 // // //             justifyContent: "space-between",
 // // //             alignItems: "center",
@@ -860,7 +860,7 @@ export default function Payment() {
 // // //         >
 // // //           <Text
 // // //             style={{
-// // //               color: "#777",
+// // //               color: "#9A958A",
 // // //               fontSize: 15,
 // // //             }}
 // // //           >
@@ -869,7 +869,7 @@ export default function Payment() {
 
 // // //           <Text
 // // //             style={{
-// // //               color: "#00F5D4",
+// // //               color: "#EDE6D6",
 // // //               fontSize: 30,
 // // //               fontWeight: "bold",
 // // //             }}
@@ -886,7 +886,7 @@ export default function Payment() {
 // // //         disabled={isPaying}
 // // //         activeOpacity={isPaying ? 1 : 0.85}
 // // //         style={{
-// // //           backgroundColor: isPaying ? "#1A1A1A" : "#00F5D4",
+// // //           backgroundColor: isPaying ? "#18181A" : "#EDE6D6",
 // // //           paddingVertical: 18,
 // // //           borderRadius: 20,
 // // //           alignItems: "center",
@@ -895,14 +895,14 @@ export default function Payment() {
 // // //         }}
 // // //       >
 // // //         {isPaying ? (
-// // //           <ActivityIndicator size="small" color="#777" />
+// // //           <ActivityIndicator size="small" color="#9A958A" />
 // // //         ) : (
-// // //           <Ionicons name="lock-closed" size={20} color="#050505" />
+// // //           <Ionicons name="lock-closed" size={20} color="#0A0A0B" />
 // // //         )}
 
 // // //         <Text
 // // //           style={{
-// // //             color: isPaying ? "#777" : "#050505",
+// // //             color: isPaying ? "#9A958A" : "#0A0A0B",
 // // //             fontWeight: "bold",
 // // //             marginLeft: 8,
 // // //             fontSize: 16,
@@ -1034,7 +1034,7 @@ export default function Payment() {
 // //         },
 
 // //         theme: {
-// //           color: "#00F5D4",
+// //           color: "#EDE6D6",
 // //         },
 // //       };
 
@@ -1116,7 +1116,7 @@ export default function Payment() {
 // //     <SafeAreaView
 // //       style={{
 // //         flex: 1,
-// //         backgroundColor: "#050505",
+// //         backgroundColor: "#0A0A0B",
 // //         padding: 20,
 // //       }}
 // //     >
@@ -1127,20 +1127,20 @@ export default function Payment() {
 // //           width: 46,
 // //           height: 46,
 // //           borderRadius: 23,
-// //           backgroundColor: "#111",
+// //           backgroundColor: "#111113",
 // //           alignItems: "center",
 // //           justifyContent: "center",
 // //           borderWidth: 1,
-// //           borderColor: "rgba(255,255,255,0.06)",
+// //           borderColor: "rgba(237,230,214,0.09)",
 // //         }}
 // //       >
-// //         <Ionicons name="chevron-back" size={24} color="white" />
+// //         <Ionicons name="chevron-back" size={24} color="#F3EEE3" />
 // //       </TouchableOpacity>
 
 // //       <View style={{ marginTop: 32 }}>
 // //         <Text
 // //           style={{
-// //             color: "white",
+// //             color: "#F3EEE3",
 // //             fontSize: 34,
 // //             fontWeight: "bold",
 // //           }}
@@ -1150,7 +1150,7 @@ export default function Payment() {
 
 // //         <Text
 // //           style={{
-// //             color: "#777",
+// //             color: "#9A958A",
 // //             marginTop: 8,
 // //             fontSize: 15,
 // //           }}
@@ -1162,11 +1162,11 @@ export default function Payment() {
 // //       <View
 // //         style={{
 // //           marginTop: 34,
-// //           backgroundColor: "#111",
+// //           backgroundColor: "#111113",
 // //           borderRadius: 28,
 // //           padding: 22,
 // //           borderWidth: 1,
-// //           borderColor: "rgba(0,245,212,0.16)",
+// //           borderColor: "rgba(237,230,214,0.16)",
 // //         }}
 // //       >
 // //         <View
@@ -1174,18 +1174,18 @@ export default function Payment() {
 // //             width: 54,
 // //             height: 54,
 // //             borderRadius: 27,
-// //             backgroundColor: "rgba(0,245,212,0.12)",
+// //             backgroundColor: "rgba(237,230,214,0.12)",
 // //             alignItems: "center",
 // //             justifyContent: "center",
 // //           }}
 // //         >
-// //           <Ionicons name="fitness" size={25} color="#00F5D4" />
+// //           <Ionicons name="fitness" size={25} color="#EDE6D6" />
 // //         </View>
 
 // //         <Text
 // //           numberOfLines={1}
 // //           style={{
-// //             color: "white",
+// //             color: "#F3EEE3",
 // //             fontSize: 24,
 // //             fontWeight: "bold",
 // //             marginTop: 20,
@@ -1196,7 +1196,7 @@ export default function Payment() {
 
 // //         <Text
 // //           style={{
-// //             color: "#777",
+// //             color: "#9A958A",
 // //             marginTop: 8,
 // //             fontSize: 15,
 // //             textTransform: "capitalize",
@@ -1210,7 +1210,7 @@ export default function Payment() {
 // //             marginTop: 28,
 // //             paddingTop: 22,
 // //             borderTopWidth: 1,
-// //             borderTopColor: "rgba(255,255,255,0.08)",
+// //             borderTopColor: "rgba(237,230,214,0.12)",
 // //             flexDirection: "row",
 // //             justifyContent: "space-between",
 // //             alignItems: "center",
@@ -1218,7 +1218,7 @@ export default function Payment() {
 // //         >
 // //           <Text
 // //             style={{
-// //               color: "#777",
+// //               color: "#9A958A",
 // //               fontSize: 15,
 // //             }}
 // //           >
@@ -1227,7 +1227,7 @@ export default function Payment() {
 
 // //           <Text
 // //             style={{
-// //               color: "#00F5D4",
+// //               color: "#EDE6D6",
 // //               fontSize: 30,
 // //               fontWeight: "bold",
 // //             }}
@@ -1244,7 +1244,7 @@ export default function Payment() {
 // //         disabled={isPaying}
 // //         activeOpacity={isPaying ? 1 : 0.85}
 // //         style={{
-// //           backgroundColor: isPaying ? "#1A1A1A" : "#00F5D4",
+// //           backgroundColor: isPaying ? "#18181A" : "#EDE6D6",
 // //           paddingVertical: 18,
 // //           borderRadius: 20,
 // //           alignItems: "center",
@@ -1253,14 +1253,14 @@ export default function Payment() {
 // //         }}
 // //       >
 // //         {isPaying ? (
-// //           <ActivityIndicator size="small" color="#777" />
+// //           <ActivityIndicator size="small" color="#9A958A" />
 // //         ) : (
-// //           <Ionicons name="lock-closed" size={20} color="#050505" />
+// //           <Ionicons name="lock-closed" size={20} color="#0A0A0B" />
 // //         )}
 
 // //         <Text
 // //           style={{
-// //             color: isPaying ? "#777" : "#050505",
+// //             color: isPaying ? "#9A958A" : "#0A0A0B",
 // //             fontWeight: "bold",
 // //             marginLeft: 8,
 // //             fontSize: 16,

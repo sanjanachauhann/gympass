@@ -1,26 +1,44 @@
-import { Ionicons } from '@expo/vector-icons';
-import { Tabs } from 'expo-router';
+import { colors, fontFamilies, scale } from "@/constants/design";
+import { Ionicons } from "@expo/vector-icons";
+import { Tabs } from "expo-router";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 
 export default function TabsLayout() {
+  // The system navigation bar height varies by phone. Using the real inset
+  // keeps the tab bar fully visible on gesture and 3-button navigation.
+  const insets = useSafeAreaInsets();
+  const bottomInset = Math.max(insets.bottom, 8);
+
   return (
     <Tabs
       screenOptions={{
         headerShown: false,
+        sceneStyle: { backgroundColor: colors.bg },
         tabBarStyle: {
-          backgroundColor: '#0A0A0A',
+          backgroundColor: colors.tabBar,
           borderTopWidth: 0,
-          height: 70,
+          borderTopLeftRadius: 28,
+          borderTopRightRadius: 28,
+          height: scale(68) + bottomInset,
+          paddingTop: scale(12),
+          paddingBottom: bottomInset,
         },
-        tabBarActiveTintColor: '#00F5D4',
-        tabBarInactiveTintColor: '#777',
+        tabBarActiveTintColor: colors.tabActive,
+        tabBarInactiveTintColor: colors.tabInactive,
+        tabBarLabelStyle: {
+          fontFamily: fontFamilies.sans[600],
+          fontSize: scale(11),
+          letterSpacing: 0.2,
+        },
+        tabBarAllowFontScaling: false,
       }}
     >
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Home',
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="home" size={size} color={color} />
+          title: "Home",
+          tabBarIcon: ({ color }) => (
+            <Ionicons name="home-outline" size={scale(21)} color={color as string} />
           ),
         }}
       />
@@ -28,9 +46,9 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="explore"
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="search" size={size} color={color} />
+          title: "Explore",
+          tabBarIcon: ({ color }) => (
+            <Ionicons name="search-outline" size={scale(21)} color={color as string} />
           ),
         }}
       />
@@ -38,9 +56,9 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="passes"
         options={{
-          title: 'Passes',
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="qr-code" size={size} color={color} />
+          title: "Passes",
+          tabBarIcon: ({ color }) => (
+            <Ionicons name="qr-code-outline" size={scale(21)} color={color as string} />
           ),
         }}
       />
@@ -48,9 +66,9 @@ export default function TabsLayout() {
       <Tabs.Screen
         name="profile"
         options={{
-          title: 'Profile',
-          tabBarIcon: ({ color, size }) => (
-            <Ionicons name="person" size={size} color={color} />
+          title: "Profile",
+          tabBarIcon: ({ color }) => (
+            <Ionicons name="person-outline" size={scale(21)} color={color as string} />
           ),
         }}
       />

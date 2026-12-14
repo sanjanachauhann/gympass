@@ -7,11 +7,10 @@ import {
   ActivityIndicator,
   DimensionValue,
   ScrollView,
-  Text,
-  TextInput,
   TouchableOpacity,
   View,
 } from "react-native";
+import { Text, TextInput } from "@/components/ui/AppText";
 import { SafeAreaView } from "react-native-safe-area-context";
 import { useLocationStore } from "../../store/locationStore";
 
@@ -343,19 +342,19 @@ export default function GymDetails() {
     <ScrollView
       style={{
         flex: 1,
-        backgroundColor: "#050505",
+        backgroundColor: "#E9F0ED",
       }}
       showsVerticalScrollIndicator={false}
     >
       <SafeAreaView style={{ paddingHorizontal: 20 }}>
         <TouchableOpacity onPress={() => router.back()}>
-          <Ionicons name="arrow-back" size={24} color="white" />
+          <Ionicons name="arrow-back" size={24} color="#111315" />
         </TouchableOpacity>
         {/* HEADER */}
         <View style={{ marginTop: 10 }}>
           <Text
             style={{
-              color: "white",
+              color: "#111315",
               fontSize: 34,
               fontWeight: "bold",
             }}
@@ -365,7 +364,7 @@ export default function GymDetails() {
 
           <Text
             style={{
-              color: "#777",
+              color: "#66736E",
               marginTop: 8,
               fontSize: 15,
             }}
@@ -381,7 +380,7 @@ export default function GymDetails() {
         >
           <View
             style={{
-              backgroundColor: "#0F0F0F",
+              backgroundColor: "#FFFFFF",
               borderRadius: 22,
               paddingHorizontal: 18,
               paddingVertical: 16,
@@ -389,14 +388,14 @@ export default function GymDetails() {
               alignItems: "center",
               borderWidth: 1,
               borderColor: isSuggestionsVisible
-                ? "rgba(0,245,212,0.3)"
-                : "rgba(255,255,255,0.05)",
+                ? "rgba(17,19,21,0.16)"
+                : "rgba(17,19,21,0.07)",
             }}
           >
             <Ionicons
               name="search"
               size={22}
-              color={isSuggestionsVisible ? "#00F5D4" : "#777"}
+              color={isSuggestionsVisible ? "#111315" : "#66736E"}
             />
 
             <TextInput
@@ -409,17 +408,17 @@ export default function GymDetails() {
               onSubmitEditing={() => setIsSuggestionsVisible(false)}
               returnKeyType="search"
               placeholder="Search gym or area..."
-              placeholderTextColor="#777"
+              placeholderTextColor="#66736E"
               style={{
                 flex: 1,
-                color: "white",
+                color: "#111315",
                 marginLeft: 12,
                 fontSize: 16,
               }}
             />
 
             {isSearchingPlaces ? (
-              <ActivityIndicator size="small" color="#00F5D4" />
+              <ActivityIndicator size="small" color="#111315" />
             ) : searchQuery.length > 0 ? (
               <TouchableOpacity
                 onPress={() => {
@@ -428,11 +427,11 @@ export default function GymDetails() {
                 }}
                 activeOpacity={0.8}
               >
-                <Ionicons name="close-circle" size={22} color="#777" />
+                <Ionicons name="close-circle" size={22} color="#66736E" />
               </TouchableOpacity>
             ) : (
               <TouchableOpacity onPress={() => setIsSuggestionsVisible(false)}>
-                <Ionicons name="options-outline" size={22} color="#00F5D4" />
+                <Ionicons name="options-outline" size={22} color="#111315" />
               </TouchableOpacity>
             )}
           </View>
@@ -444,17 +443,17 @@ export default function GymDetails() {
               <View
                 style={{
                   marginTop: 10,
-                  backgroundColor: "#0D0D0D",
+                  backgroundColor: "#FFFFFF",
                   borderRadius: 22,
                   borderWidth: 1,
-                  borderColor: "rgba(0,245,212,0.14)",
+                  borderColor: "rgba(17,19,21,0.16)",
                   overflow: "hidden",
                 }}
               >
                 {!GOOGLE_PLACES_API_KEY ? (
                   <Text
                     style={{
-                      color: "#777",
+                      color: "#66736E",
                       padding: 18,
                       fontSize: 14,
                     }}
@@ -482,7 +481,7 @@ export default function GymDetails() {
                             alignItems: "center",
                             borderBottomWidth:
                               index === suggestions.length - 1 ? 0 : 1,
-                            borderBottomColor: "rgba(255,255,255,0.06)",
+                            borderBottomColor: "rgba(17,19,21,0.07)",
                           }}
                         >
                           <View
@@ -490,7 +489,7 @@ export default function GymDetails() {
                               width: 34,
                               height: 34,
                               borderRadius: 17,
-                              backgroundColor: "rgba(0,245,212,0.1)",
+                              backgroundColor: "#D9EAE4",
                               alignItems: "center",
                               justifyContent: "center",
                               marginRight: 12,
@@ -499,7 +498,7 @@ export default function GymDetails() {
                             <Ionicons
                               name="location"
                               size={17}
-                              color="#00F5D4"
+                              color="#111315"
                             />
                           </View>
 
@@ -507,7 +506,7 @@ export default function GymDetails() {
                             <Text
                               numberOfLines={1}
                               style={{
-                                color: "white",
+                                color: "#111315",
                                 fontSize: 15,
                                 fontWeight: "600",
                               }}
@@ -519,7 +518,7 @@ export default function GymDetails() {
                               <Text
                                 numberOfLines={1}
                                 style={{
-                                  color: "#777",
+                                  color: "#66736E",
                                   marginTop: 4,
                                   fontSize: 13,
                                 }}
@@ -532,7 +531,7 @@ export default function GymDetails() {
                           <Ionicons
                             name="chevron-forward"
                             size={18}
-                            color="#444"
+                            color="#99A5A0"
                           />
                         </TouchableOpacity>
                       );
@@ -540,7 +539,7 @@ export default function GymDetails() {
 
                     <Text
                       style={{
-                        color: "#555",
+                        color: "#99A5A0",
                         fontSize: 11,
                         paddingHorizontal: 18,
                         paddingVertical: 10,
@@ -553,7 +552,7 @@ export default function GymDetails() {
                 ) : !isSearchingPlaces ? (
                   <Text
                     style={{
-                      color: "#777",
+                      color: "#66736E",
                       padding: 18,
                       fontSize: 14,
                     }}
@@ -577,7 +576,7 @@ export default function GymDetails() {
           >
             <Text
               style={{
-                color: "white",
+                color: "#111315",
                 fontSize: 18,
                 fontWeight: "600",
               }}
@@ -587,7 +586,7 @@ export default function GymDetails() {
 
             <TouchableOpacity
               style={{
-                backgroundColor: "rgba(0,245,212,0.12)",
+                backgroundColor: "#D9EAE4",
                 paddingHorizontal: 16,
                 paddingVertical: 8,
                 borderRadius: 16,
@@ -595,7 +594,7 @@ export default function GymDetails() {
             >
               <Text
                 style={{
-                  color: "#00F5D4",
+                  color: "#111315",
                   fontWeight: "600",
                 }}
               >
@@ -609,7 +608,7 @@ export default function GymDetails() {
             style={{
               marginTop: 20,
               height: 6,
-              backgroundColor: "#151515",
+              backgroundColor: "#D5E3DE",
               borderRadius: 10,
               overflow: "hidden",
             }}
@@ -618,15 +617,14 @@ export default function GymDetails() {
               // style={{
               //   width: getDistanceBarWidth(selectedDistance),
               //   height: "100%",
-              //   backgroundColor: "#00F5D4",
+              //   backgroundColor: "#EDE6D6",
               //   borderRadius: 10,
               // }}
               style={{
                 width: getDistanceBarWidth(selectedDistance),
                 height: "100%",
-                backgroundColor: "#00F5D4",
+                backgroundColor: "#111315",
                 borderRadius: 10,
-                transitionDuration: "300ms", // works on web only
               }}
             />
           </View>
@@ -648,7 +646,7 @@ export default function GymDetails() {
                     activeOpacity={0.85}
                     style={{
                       marginRight: 12,
-                      backgroundColor: isSelected ? "#00F5D4" : "#111",
+                      backgroundColor: isSelected ? "#111315" : "#FFFFFF",
 
                       paddingHorizontal: 18,
                       paddingVertical: 12,
@@ -657,13 +655,13 @@ export default function GymDetails() {
 
                       borderWidth: 1,
                       borderColor: isSelected
-                        ? "#00F5D4"
-                        : "rgba(255,255,255,0.05)",
+                        ? "#111315"
+                        : "rgba(17,19,21,0.07)",
                     }}
                   >
                     <Text
                       style={{
-                        color: isSelected ? "#050505" : "white",
+                        color: isSelected ? "#FFFFFF" : "#111315",
 
                         fontWeight: "600",
                       }}
@@ -688,7 +686,7 @@ export default function GymDetails() {
         >
           <Text
             style={{
-              color: "white",
+              color: "#111315",
               fontSize: 24,
               fontWeight: "bold",
             }}
@@ -698,7 +696,7 @@ export default function GymDetails() {
 
           <Text
             style={{
-              color: "#777",
+              color: "#66736E",
               fontSize: 14,
             }}
           >
@@ -711,14 +709,14 @@ export default function GymDetails() {
           <View
             style={{
               marginTop: 22,
-              backgroundColor: "#111",
+              backgroundColor: "#FFFFFF",
               borderRadius: 24,
               padding: 22,
               borderWidth: 1,
-              borderColor: "rgba(255,255,255,0.06)",
+              borderColor: "rgba(17,19,21,0.07)",
             }}
           >
-            <Text style={{ color: "#777", fontSize: 15 }}>
+            <Text style={{ color: "#66736E", fontSize: 15 }}>
               Finding gyms near you...
             </Text>
           </View>
@@ -726,16 +724,16 @@ export default function GymDetails() {
           <View
             style={{
               marginTop: 22,
-              backgroundColor: "#111",
+              backgroundColor: "#FFFFFF",
               borderRadius: 24,
               padding: 22,
               borderWidth: 1,
-              borderColor: "rgba(255,255,255,0.06)",
+              borderColor: "rgba(17,19,21,0.07)",
             }}
           >
             <Text
               style={{
-                color: "white",
+                color: "#111315",
                 fontSize: 20,
                 fontWeight: "700",
               }}
@@ -745,7 +743,7 @@ export default function GymDetails() {
 
             <Text
               style={{
-                color: "#777",
+                color: "#66736E",
                 marginTop: 8,
                 fontSize: 14,
                 lineHeight: 20,
@@ -762,11 +760,11 @@ export default function GymDetails() {
             //   activeOpacity={0.85}
             //   style={{
             //     marginTop: 22,
-            //     backgroundColor: "#111",
+            //     backgroundColor: "#111113",
             //     borderRadius: 28,
             //     padding: 20,
             //     borderWidth: 1,
-            //     borderColor: "rgba(255,255,255,0.04)",
+            //     borderColor: "rgba(237,230,214,0.09)",
             //   }}
             // >
             <TouchableOpacity
@@ -776,11 +774,11 @@ export default function GymDetails() {
               activeOpacity={0.85}
               style={{
                 marginTop: 22,
-                backgroundColor: "#111",
+                backgroundColor: "#FFFFFF",
                 borderRadius: 28,
                 padding: 20,
                 borderWidth: 1,
-                borderColor: "rgba(255,255,255,0.04)",
+                borderColor: "rgba(17,19,21,0.07)",
                 opacity: gym.isAffiliated ? 1 : 0.6,
               }}
             >
@@ -796,7 +794,7 @@ export default function GymDetails() {
                   <Text
                     numberOfLines={1}
                     style={{
-                      color: "white",
+                      color: "#111315",
                       fontSize: 22,
                       fontWeight: "700",
                     }}
@@ -807,7 +805,7 @@ export default function GymDetails() {
                   <Text
                     numberOfLines={2}
                     style={{
-                      color: "#777",
+                      color: "#66736E",
                       marginTop: 6,
                       fontSize: 14,
                       lineHeight: 20,
@@ -820,7 +818,7 @@ export default function GymDetails() {
 
                 <View
                   style={{
-                    backgroundColor: "rgba(0,245,212,0.12)",
+                    backgroundColor: "#D9EAE4",
                     paddingHorizontal: 14,
                     paddingVertical: 8,
                     borderRadius: 14,
@@ -828,7 +826,7 @@ export default function GymDetails() {
                 >
                   <Text
                     style={{
-                      color: "#00F5D4",
+                      color: "#111315",
                       fontWeight: "600",
                     }}
                   >
@@ -847,7 +845,7 @@ export default function GymDetails() {
               >
                 <Text
                   style={{
-                    color: "#00F5D4",
+                    color: "#111315",
                     fontSize: 30,
                     fontWeight: "bold",
                   }}
@@ -857,7 +855,7 @@ export default function GymDetails() {
 
                 <Text
                   style={{
-                    color: "#777",
+                    color: "#66736E",
                     marginLeft: 8,
                     marginBottom: 4,
                   }}
@@ -875,7 +873,7 @@ export default function GymDetails() {
                 >
                   <Text
                     style={{
-                      color: "#00F5D4",
+                      color: "#111315",
                       fontSize: 30,
                       fontWeight: "bold",
                     }}
@@ -883,7 +881,7 @@ export default function GymDetails() {
                     ₹{gym.dailyPrice ?? "--"}
                   </Text>
                   <Text
-                    style={{ color: "#777", marginLeft: 8, marginBottom: 4 }}
+                    style={{ color: "#66736E", marginLeft: 8, marginBottom: 4 }}
                   >
                     / daily pass
                   </Text>
@@ -893,13 +891,13 @@ export default function GymDetails() {
                   style={{
                     marginTop: 22,
                     alignSelf: "flex-start",
-                    backgroundColor: "rgba(255,255,255,0.06)",
+                    backgroundColor: "#EFF5F2",
                     paddingHorizontal: 14,
                     paddingVertical: 8,
                     borderRadius: 14,
                   }}
                 >
-                  <Text style={{ color: "#999", fontWeight: "600" }}>
+                  <Text style={{ color: "#99A5A0", fontWeight: "600" }}>
                     Not on GymPass yet
                   </Text>
                 </View>

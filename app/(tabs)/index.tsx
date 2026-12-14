@@ -3,7 +3,13 @@ import AsyncStorage from "@react-native-async-storage/async-storage";
 import * as Location from "expo-location";
 import { router, useFocusEffect } from "expo-router";
 import { useCallback, useEffect, useState } from "react";
-import { Alert, ScrollView, Text, TouchableOpacity, View } from "react-native";
+import {
+  Alert,
+  ScrollView,
+  TouchableOpacity,
+  View,
+} from "react-native";
+import { Text } from "@/components/ui/AppText";
 import { SafeAreaView } from "react-native-safe-area-context";
 // import { getNearbyGyms } from "../../backend/middleware/gymMiddleware";
 import { getPasses } from "../../backend/middleware/passMiddleware";
@@ -244,7 +250,7 @@ export default function Home() {
     <ScrollView
       style={{
         flex: 1,
-        backgroundColor: "#050505",
+        backgroundColor: "#E9F0ED",
       }}
       showsVerticalScrollIndicator={false}
     >
@@ -265,14 +271,14 @@ export default function Home() {
             style={{
               flexDirection: "row",
               alignItems: "center",
-              backgroundColor: "#0E0E0E",
+              backgroundColor: "#FFFFFF",
               paddingHorizontal: 18,
               paddingVertical: 14,
               borderRadius: 22,
               borderWidth: 1,
-              borderColor: "rgba(0,245,212,0.15)",
+              borderColor: "rgba(17,19,21,0.16)",
 
-              shadowColor: "#00F5D4",
+              shadowColor: "#1B2B26",
               shadowOpacity: 0.15,
               shadowRadius: 20,
 
@@ -282,7 +288,8 @@ export default function Home() {
               },
 
               elevation: 5,
-              maxWidth: "80%",
+              flex: 1,
+              marginRight: 14,
             }}
           >
             {/* ICON */}
@@ -291,20 +298,20 @@ export default function Home() {
                 width: 36,
                 height: 36,
                 borderRadius: 18,
-                backgroundColor: "rgba(0,245,212,0.12)",
+                backgroundColor: "#D9EAE4",
                 justifyContent: "center",
                 alignItems: "center",
                 marginRight: 12,
               }}
             >
-              <Ionicons name="location-sharp" size={18} color="#00F5D4" />
+              <Ionicons name="location-sharp" size={18} color="#111315" />
             </View>
 
             {/* LOCATION TEXT */}
-            <View>
+            <View style={{ flex: 1 }}>
               <Text
                 style={{
-                  color: "#777",
+                  color: "#66736E",
                   fontSize: 12,
                   marginBottom: 2,
                 }}
@@ -320,20 +327,19 @@ export default function Home() {
               >
                 <Text
                   numberOfLines={1}
+                  ellipsizeMode="tail"
                   style={{
-                    color: "white",
+                    color: "#111315",
                     fontSize: 16,
                     fontWeight: "600",
                     marginRight: 6,
-                    maxWidth: 180,
+                    flexShrink: 1,
                   }}
                 >
-                  {currentLocation.length > 50
-                    ? currentLocation.slice(0, 50) + "..."
-                    : currentLocation}
+                  {currentLocation}
                 </Text>
 
-                <Ionicons name="chevron-down" size={15} color="#00F5D4" />
+                <Ionicons name="chevron-down" size={15} color="#111315" />
               </View>
             </View>
           </TouchableOpacity>
@@ -344,14 +350,14 @@ export default function Home() {
               width: 50,
               height: 50,
               borderRadius: 25,
-              backgroundColor: "#111",
+              backgroundColor: "#FFFFFF",
               justifyContent: "center",
               alignItems: "center",
               borderWidth: 1,
-              borderColor: "rgba(255,255,255,0.06)",
+              borderColor: "rgba(17,19,21,0.07)",
             }}
           >
-            <Ionicons name="person" size={22} color="white" />
+            <Ionicons name="person" size={22} color="#111315" />
           </TouchableOpacity>
         </View>
 
@@ -367,15 +373,8 @@ export default function Home() {
           >
             <Text
               style={{
-                fontSize: 42,
-              }}
-            >
-              🏋️
-            </Text>
-            <Text
-              style={{
-                color: "white",
-                fontSize: 24,
+                color: "#111315",
+                fontSize: 26,
                 fontWeight: "bold",
               }}
             >
@@ -385,7 +384,7 @@ export default function Home() {
             <TouchableOpacity>
               <Text
                 style={{
-                  color: "#00F5D4",
+                  color: "#111315",
                   fontWeight: "600",
                 }}
               >
@@ -398,14 +397,14 @@ export default function Home() {
             <View
               style={{
                 marginTop: 22,
-                backgroundColor: "#111",
+                backgroundColor: "#FFFFFF",
                 borderRadius: 24,
                 padding: 22,
                 borderWidth: 1,
-                borderColor: "rgba(255,255,255,0.06)",
+                borderColor: "rgba(17,19,21,0.07)",
               }}
             >
-              <Text style={{ color: "#777", fontSize: 15 }}>
+              <Text style={{ color: "#66736E", fontSize: 15 }}>
                 Checking active passes...
               </Text>
             </View>
@@ -413,16 +412,16 @@ export default function Home() {
             <View
               style={{
                 marginTop: 22,
-                backgroundColor: "#111",
+                backgroundColor: "#FFFFFF",
                 borderRadius: 24,
                 padding: 22,
                 borderWidth: 1,
-                borderColor: "rgba(0,245,212,0.15)",
+                borderColor: "rgba(17,19,21,0.16)",
               }}
             >
               <Text
                 style={{
-                  color: "white",
+                  color: "#111315",
                   fontSize: 20,
                   fontWeight: "700",
                 }}
@@ -432,7 +431,7 @@ export default function Home() {
 
               <Text
                 style={{
-                  color: "#777",
+                  color: "#66736E",
                   marginTop: 8,
                   fontSize: 14,
                   lineHeight: 20,
@@ -452,13 +451,13 @@ export default function Home() {
                   key={pass._id || pass.id}
                   style={{
                     width: 300,
-                    backgroundColor: "#111",
+                    backgroundColor: "#FFFFFF",
                     borderRadius: 30,
                     padding: 22,
                     marginRight: 18,
                     borderWidth: 1,
-                    borderColor: "rgba(0,245,212,0.15)",
-                    shadowColor: "#00F5D4",
+                    borderColor: "rgba(17,19,21,0.16)",
+                    shadowColor: "#1B2B26",
                     shadowOpacity: 0.18,
                     shadowRadius: 20,
                     shadowOffset: {
@@ -479,7 +478,7 @@ export default function Home() {
                       <Text
                         numberOfLines={1}
                         style={{
-                          color: "white",
+                          color: "#111315",
                           fontSize: 24,
                           fontWeight: "700",
                         }}
@@ -489,7 +488,7 @@ export default function Home() {
 
                       <Text
                         style={{
-                          color: "#777",
+                          color: "#66736E",
                           marginTop: 6,
                           fontSize: 14,
                           textTransform: "capitalize",
@@ -501,7 +500,7 @@ export default function Home() {
 
                     <View
                       style={{
-                        backgroundColor: "rgba(0,245,212,0.12)",
+                        backgroundColor: "#D9EAE4",
                         paddingHorizontal: 14,
                         paddingVertical: 8,
                         borderRadius: 14,
@@ -509,7 +508,7 @@ export default function Home() {
                     >
                       <Text
                         style={{
-                          color: "#00F5D4",
+                          color: "#111315",
                           fontWeight: "700",
                           fontSize: 12,
                         }}
@@ -529,7 +528,7 @@ export default function Home() {
                     <View>
                       <Text
                         style={{
-                          color: "#777",
+                          color: "#66736E",
                           fontSize: 13,
                         }}
                       >
@@ -538,7 +537,7 @@ export default function Home() {
 
                       <Text
                         style={{
-                          color: "white",
+                          color: "#111315",
                           fontSize: 26,
                           fontWeight: "bold",
                           marginTop: 6,
@@ -551,7 +550,7 @@ export default function Home() {
                     <View>
                       <Text
                         style={{
-                          color: "#777",
+                          color: "#66736E",
                           fontSize: 13,
                         }}
                       >
@@ -560,7 +559,7 @@ export default function Home() {
 
                       <Text
                         style={{
-                          color: "white",
+                          color: "#111315",
                           fontSize: 18,
                           fontWeight: "bold",
                           marginTop: 10,
@@ -573,7 +572,7 @@ export default function Home() {
                     <View>
                       <Text
                         style={{
-                          color: "#777",
+                          color: "#66736E",
                           fontSize: 13,
                         }}
                       >
@@ -582,7 +581,7 @@ export default function Home() {
 
                       <Text
                         style={{
-                          color: "#00F5D4",
+                          color: "#111315",
                           fontSize: 18,
                           fontWeight: "bold",
                           marginTop: 10,
@@ -605,7 +604,7 @@ export default function Home() {
                     activeOpacity={0.85}
                     style={{
                       marginTop: 26,
-                      backgroundColor: "#f5f500",
+                      backgroundColor: "#111315",
                       paddingVertical: 16,
                       borderRadius: 18,
                       justifyContent: "center",
@@ -613,11 +612,11 @@ export default function Home() {
                       flexDirection: "row",
                     }}
                   >
-                    <Ionicons name="flash" size={18} color="#050505" />
+                    <Ionicons name="flash" size={18} color="#FFFFFF" />
 
                     <Text
                       style={{
-                        color: "#050505",
+                        color: "#FFFFFF",
                         fontWeight: "bold",
                         marginLeft: 8,
                         fontSize: 15,
@@ -640,13 +639,13 @@ export default function Home() {
             activeOpacity={0.85}
             style={{
               marginTop: 26,
-              backgroundColor: "#00F5D4",
+              backgroundColor: "#111315",
               paddingVertical: 18,
               borderRadius: 20,
               justifyContent: "center",
               alignItems: "center",
               flexDirection: "row",
-              shadowColor: "#00F5D4",
+              shadowColor: "#1B2B26",
               shadowOpacity: 0.18,
               shadowRadius: 18,
               shadowOffset: {
@@ -656,11 +655,11 @@ export default function Home() {
               elevation: 6,
             }}
           >
-            <Ionicons name="add-circle" size={22} color="#050505" />
+            <Ionicons name="add-circle" size={22} color="#FFFFFF" />
 
             <Text
               style={{
-                color: "#050505",
+                color: "#FFFFFF",
                 fontWeight: "bold",
                 marginLeft: 8,
                 fontSize: 16,

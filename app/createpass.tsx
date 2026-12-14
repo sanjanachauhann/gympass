@@ -2,7 +2,12 @@ import { getGymByPlaceId } from "@/backend/services/gymService";
 import { Ionicons } from "@expo/vector-icons";
 import { router, useLocalSearchParams } from "expo-router";
 import { useEffect, useState } from "react";
-import { ScrollView, Text, TouchableOpacity, View } from "react-native";
+import {
+  ScrollView,
+  TouchableOpacity,
+  View,
+} from "react-native";
+import { Text } from "@/components/ui/AppText";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 // interface PassOption {
@@ -94,7 +99,7 @@ export default function GymDetails() {
     <SafeAreaView
       style={{
         flex: 1,
-        backgroundColor: "#050505",
+        backgroundColor: "#E9F0ED",
       }}
     >
       <ScrollView
@@ -114,20 +119,20 @@ export default function GymDetails() {
             width: 46,
             height: 46,
             borderRadius: 23,
-            backgroundColor: "#111",
+            backgroundColor: "#FFFFFF",
             alignItems: "center",
             justifyContent: "center",
             borderWidth: 1,
-            borderColor: "rgba(255,255,255,0.06)",
+            borderColor: "rgba(17,19,21,0.07)",
           }}
         >
-          <Ionicons name="chevron-back" size={24} color="white" />
+          <Ionicons name="chevron-back" size={24} color="#111315" />
         </TouchableOpacity>
 
         <View style={{ marginTop: 26 }}>
           <Text
             style={{
-              color: "white",
+              color: "#111315",
               fontSize: 34,
               fontWeight: "bold",
             }}
@@ -138,7 +143,7 @@ export default function GymDetails() {
 
           <Text
             style={{
-              color: "#777",
+              color: "#66736E",
               marginTop: 8,
               fontSize: 15,
             }}
@@ -148,23 +153,23 @@ export default function GymDetails() {
         </View>
 
         <View style={{ marginTop: 34 }}>
-          <Text style={{ color: "#777", marginBottom: 10, fontSize: 13 }}>
+          <Text style={{ color: "#66736E", marginBottom: 10, fontSize: 13 }}>
             Gym Name
           </Text>
 
           <View
             style={{
-              backgroundColor: "#111",
+              backgroundColor: "#FFFFFF",
               borderRadius: 20,
               paddingHorizontal: 18,
               paddingVertical: 18,
               borderWidth: 1,
-              borderColor: "rgba(255,255,255,0.06)",
+              borderColor: "rgba(17,19,21,0.07)",
             }}
           >
             <Text
               numberOfLines={1}
-              style={{ color: "white", fontSize: 17, fontWeight: "700" }}
+              style={{ color: "#111315", fontSize: 17, fontWeight: "700" }}
             >
               {gymName}
             </Text>
@@ -173,23 +178,23 @@ export default function GymDetails() {
 
         {params.gymAddress && (
           <View style={{ marginTop: 34 }}>
-            <Text style={{ color: "#777", marginBottom: 10, fontSize: 13 }}>
+            <Text style={{ color: "#66736E", marginBottom: 10, fontSize: 13 }}>
               Address
             </Text>
 
             <View
               style={{
-                backgroundColor: "#111",
+                backgroundColor: "#FFFFFF",
                 borderRadius: 20,
                 paddingHorizontal: 18,
                 paddingVertical: 18,
                 borderWidth: 1,
-                borderColor: "rgba(255,255,255,0.06)",
+                borderColor: "rgba(17,19,21,0.07)",
               }}
             >
               <Text
                 numberOfLines={1}
-                style={{ color: "white", fontSize: 17, fontWeight: "700" }}
+                style={{ color: "#111315", fontSize: 17, fontWeight: "700" }}
               >
                 {params.gymAddress}
               </Text>
@@ -198,7 +203,7 @@ export default function GymDetails() {
         )}
 
         <View style={{ marginTop: 20, zIndex: 1000 }}>
-          <Text style={{ color: "#777", marginBottom: 10, fontSize: 13 }}>
+          <Text style={{ color: "#66736E", marginBottom: 10, fontSize: 13 }}>
             Membership Plan
           </Text>
 
@@ -206,14 +211,14 @@ export default function GymDetails() {
             onPress={() => setIsDropdownOpen((value) => !value)}
             activeOpacity={0.85}
             style={{
-              backgroundColor: "#111",
+              backgroundColor: "#FFFFFF",
               borderRadius: 20,
               paddingHorizontal: 18,
               paddingVertical: 18,
               borderWidth: 1,
               borderColor: isDropdownOpen
-                ? "rgba(0,245,212,0.35)"
-                : "rgba(255,255,255,0.06)",
+                ? "rgba(17,19,21,0.16)"
+                : "rgba(17,19,21,0.07)",
               flexDirection: "row",
               justifyContent: "space-between",
               alignItems: "center",
@@ -221,7 +226,7 @@ export default function GymDetails() {
           >
             <Text
               style={{
-                color: selectedPass ? "white" : "#777",
+                color: selectedPass ? "#111315" : "#66736E",
                 fontSize: 17,
                 fontWeight: "700",
               }}
@@ -233,7 +238,7 @@ export default function GymDetails() {
             <Ionicons
               name={isDropdownOpen ? "chevron-up" : "chevron-down"}
               size={20}
-              color="#00F5D4"
+              color="#111315"
             />
           </TouchableOpacity>
 
@@ -241,10 +246,10 @@ export default function GymDetails() {
             <View
               style={{
                 marginTop: 10,
-                backgroundColor: "#0D0D0D",
+                backgroundColor: "#FFFFFF",
                 borderRadius: 20,
                 borderWidth: 1,
-                borderColor: "rgba(0,245,212,0.14)",
+                borderColor: "rgba(17,19,21,0.16)",
                 overflow: "hidden",
                 zIndex: 1000,
                 elevation: 10,
@@ -268,7 +273,7 @@ export default function GymDetails() {
                     paddingHorizontal: 18,
                     paddingVertical: 16,
                     borderBottomWidth: index === passOptions.length - 1 ? 0 : 1,
-                    borderBottomColor: "rgba(255,255,255,0.06)",
+                    borderBottomColor: "rgba(17,19,21,0.07)",
                     flexDirection: "row",
                     justifyContent: "space-between",
                     alignItems: "center",
@@ -276,7 +281,7 @@ export default function GymDetails() {
                 >
                   {/* <Text
                     style={{
-                      color: "white",
+                      color: "#111315",
                       fontSize: 16,
                       fontWeight: "600",
                     }}
@@ -286,7 +291,7 @@ export default function GymDetails() {
                   <View>
                     <Text
                       style={{
-                        color: "white",
+                        color: "#111315",
                         fontSize: 16,
                         fontWeight: "600",
                       }}
@@ -296,7 +301,7 @@ export default function GymDetails() {
 
                     <Text
                       style={{
-                        color: "#777",
+                        color: "#66736E",
                         fontSize: 12,
                         marginTop: 2,
                       }}
@@ -309,7 +314,7 @@ export default function GymDetails() {
 
                   <Text
                     style={{
-                      color: "#00F5D4",
+                      color: "#111315",
                       fontSize: 15,
                       fontWeight: "700",
                     }}
@@ -323,25 +328,25 @@ export default function GymDetails() {
         </View>
 
         <View style={{ marginTop: 20 }}>
-          <Text style={{ color: "#777", marginBottom: 10, fontSize: 13 }}>
+          <Text style={{ color: "#66736E", marginBottom: 10, fontSize: 13 }}>
             Price
           </Text>
 
           <View
             style={{
-              backgroundColor: "#111",
+              backgroundColor: "#FFFFFF",
               borderRadius: 20,
               paddingHorizontal: 18,
               paddingVertical: 18,
               borderWidth: 1,
               borderColor: selectedPass
-                ? "rgba(0,245,212,0.35)"
-                : "rgba(255,255,255,0.06)",
+                ? "rgba(17,19,21,0.16)"
+                : "rgba(17,19,21,0.07)",
             }}
           >
             <Text
               style={{
-                color: selectedPass ? "#00F5D4" : "#777",
+                color: selectedPass ? "#111315" : "#66736E",
                 fontSize: 24,
                 fontWeight: "bold",
               }}
@@ -352,27 +357,27 @@ export default function GymDetails() {
         </View>
 
         <View style={{ marginTop: 20 }}>
-          <Text style={{ color: "#777", marginBottom: 10, fontSize: 13 }}>
+          <Text style={{ color: "#66736E", marginBottom: 10, fontSize: 13 }}>
             Payment Method
           </Text>
 
           <View
             style={{
-              backgroundColor: "#111",
+              backgroundColor: "#FFFFFF",
               borderRadius: 20,
               paddingHorizontal: 18,
               paddingVertical: 18,
               borderWidth: 1,
-              borderColor: "rgba(255,255,255,0.06)",
+              borderColor: "rgba(17,19,21,0.07)",
               flexDirection: "row",
               alignItems: "center",
             }}
           >
-            <Ionicons name="card" size={21} color="#00F5D4" />
+            <Ionicons name="card" size={21} color="#111315" />
 
             <Text
               style={{
-                color: "white",
+                color: "#111315",
                 marginLeft: 12,
                 fontSize: 17,
                 fontWeight: "700",
@@ -391,9 +396,9 @@ export default function GymDetails() {
           right: 0,
           bottom: 0,
           padding: 20,
-          backgroundColor: "#050505",
+          backgroundColor: "#E9F0ED",
           borderTopWidth: 1,
-          borderTopColor: "rgba(255,255,255,0.06)",
+          borderTopColor: "rgba(17,19,21,0.07)",
         }}
       >
         <TouchableOpacity
@@ -401,7 +406,7 @@ export default function GymDetails() {
           disabled={!selectedPass}
           activeOpacity={selectedPass ? 0.85 : 1}
           style={{
-            backgroundColor: selectedPass ? "#00F5D4" : "#1A1A1A",
+            backgroundColor: selectedPass ? "#111315" : "#EFF5F2",
             paddingVertical: 18,
             borderRadius: 20,
             alignItems: "center",
@@ -412,12 +417,12 @@ export default function GymDetails() {
           <Ionicons
             name="card-outline"
             size={21}
-            color={selectedPass ? "#050505" : "#666"}
+            color={selectedPass ? "#FFFFFF" : "#99A5A0"}
           />
 
           <Text
             style={{
-              color: selectedPass ? "#050505" : "#666",
+              color: selectedPass ? "#FFFFFF" : "#99A5A0",
               fontWeight: "bold",
               marginLeft: 8,
               fontSize: 16,

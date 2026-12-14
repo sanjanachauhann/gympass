@@ -4,11 +4,10 @@ import {
   KeyboardAvoidingView,
   Platform,
   ScrollView,
-  Text,
-  TextInput,
   TouchableOpacity,
   View,
 } from "react-native";
+import { Text, TextInput } from "@/components/ui/AppText";
 
 import { useEffect, useRef, useState } from "react";
 
@@ -73,8 +72,6 @@ export default function Signup() {
 
   const slideAnim = useRef(new Animated.Value(40)).current;
 
-  const glowAnim = useRef(new Animated.Value(0.5)).current;
-
   useEffect(() => {
     Animated.parallel([
       Animated.timing(fadeAnim, {
@@ -90,21 +87,6 @@ export default function Signup() {
       }),
     ]).start();
 
-    Animated.loop(
-      Animated.sequence([
-        Animated.timing(glowAnim, {
-          toValue: 1,
-          duration: 1800,
-          useNativeDriver: true,
-        }),
-
-        Animated.timing(glowAnim, {
-          toValue: 0.5,
-          duration: 1800,
-          useNativeDriver: true,
-        }),
-      ]),
-    ).start();
   }, []);
 
   const focusInputInView = (field: FieldName) => {
@@ -167,7 +149,7 @@ export default function Signup() {
   };
 
   return (
-    <SafeAreaView style={{ flex: 1, backgroundColor: "#050505" }}>
+    <SafeAreaView style={{ flex: 1, backgroundColor: "#E9F0ED" }}>
       <KeyboardAvoidingView
         behavior={Platform.OS === "ios" ? "padding" : "height"}
         style={{ flex: 1 }}
@@ -180,39 +162,21 @@ export default function Signup() {
           <View
             style={{
               flex: 1,
-              backgroundColor: "#050505",
+              backgroundColor: "#E9F0ED",
               justifyContent: "center",
-              // paddingHorizontal: 24,
+              paddingHorizontal: 20,
               paddingVertical: 24,
             }}
           >
-            {/* GLOW */}
-            <Animated.View
-              style={{
-                position: "absolute",
-                width: 320,
-                height: 320,
-                borderRadius: 200,
-                backgroundColor: "#00F5D4",
-
-                alignSelf: "center",
-
-                opacity: glowAnim.interpolate({
-                  inputRange: [0.5, 1],
-                  outputRange: [0.08, 0.16],
-                }),
-              }}
-            />
-
             {/* CARD */}
             <Animated.View
               style={{
-                backgroundColor: "#0D0D0D",
+                backgroundColor: "#FFFFFF",
                 borderRadius: 34,
                 padding: 28,
 
                 borderWidth: 1,
-                borderColor: "rgba(255,255,255,0.05)",
+                borderColor: "rgba(17,19,21,0.07)",
 
                 opacity: fadeAnim,
 
@@ -223,31 +187,14 @@ export default function Signup() {
                 ],
               }}
             >
-              {/* ICON */}
-              <View
-                style={{
-                  width: 90,
-                  height: 90,
-                  borderRadius: 45,
-                  backgroundColor: "rgba(0,245,212,0.12)",
-
-                  justifyContent: "center",
-                  alignItems: "center",
-
-                  alignSelf: "center",
-                }}
-              >
-                <Ionicons name="person-add" size={42} color="#00F5D4" />
-              </View>
-
               {/* TITLE */}
               <Text
                 style={{
-                  color: "white",
+                  color: "#111315",
                   fontSize: 34,
                   fontWeight: "bold",
                   textAlign: "center",
-                  marginTop: 28,
+                  marginTop: 4,
                 }}
               >
                 Create Account
@@ -256,7 +203,7 @@ export default function Signup() {
               {/* SUBTITLE */}
               <Text
                 style={{
-                  color: "#777",
+                  color: "#66736E",
                   textAlign: "center",
                   marginTop: 10,
                   lineHeight: 22,
@@ -271,7 +218,7 @@ export default function Signup() {
               <View style={{ marginTop: 34 }}>
                 <Text
                   style={{
-                    color: "#777",
+                    color: "#66736E",
                     marginBottom: 10,
                     fontSize: 14,
                   }}
@@ -281,7 +228,7 @@ export default function Signup() {
 
                 <View
                   style={{
-                    backgroundColor: "#181818",
+                    backgroundColor: "#EFF5F2",
                     borderRadius: 18,
                     paddingHorizontal: 18,
                     paddingVertical: 16,
@@ -290,7 +237,7 @@ export default function Signup() {
                     alignItems: "center",
                   }}
                 >
-                  <Ionicons name="person-outline" size={20} color="#00F5D4" />
+                  <Ionicons name="person-outline" size={20} color="#111315" />
 
                   <TextInput
                     ref={(ref) => {
@@ -305,12 +252,12 @@ export default function Signup() {
                       focusInputInView("name");
                     }}
                     placeholder="Enter your full name"
-                    placeholderTextColor="#666"
+                    placeholderTextColor="#99A5A0"
                     returnKeyType="next"
                     onSubmitEditing={() => inputRefs.current.email?.focus()}
                     style={{
                       flex: 1,
-                      color: "white",
+                      color: "#111315",
                       marginLeft: 12,
                       fontSize: 16,
                     }}
@@ -322,7 +269,7 @@ export default function Signup() {
               <View style={{ marginTop: 22 }}>
                 <Text
                   style={{
-                    color: "#777",
+                    color: "#66736E",
                     marginBottom: 10,
                     fontSize: 14,
                   }}
@@ -332,7 +279,7 @@ export default function Signup() {
 
                 <View
                   style={{
-                    backgroundColor: "#181818",
+                    backgroundColor: "#EFF5F2",
                     borderRadius: 18,
                     paddingHorizontal: 18,
                     paddingVertical: 16,
@@ -341,7 +288,7 @@ export default function Signup() {
                     alignItems: "center",
                   }}
                 >
-                  <Ionicons name="mail-outline" size={20} color="#00F5D4" />
+                  <Ionicons name="mail-outline" size={20} color="#111315" />
 
                   <TextInput
                     ref={(ref) => {
@@ -356,14 +303,14 @@ export default function Signup() {
                       focusInputInView("email");
                     }}
                     placeholder="Enter your email"
-                    placeholderTextColor="#666"
+                    placeholderTextColor="#99A5A0"
                     keyboardType="email-address"
                     autoCapitalize="none"
                     returnKeyType="next"
                     onSubmitEditing={() => inputRefs.current.phone?.focus()}
                     style={{
                       flex: 1,
-                      color: "white",
+                      color: "#111315",
                       marginLeft: 12,
                       fontSize: 16,
                     }}
@@ -375,7 +322,7 @@ export default function Signup() {
               <View style={{ marginTop: 22 }}>
                 <Text
                   style={{
-                    color: "#777",
+                    color: "#66736E",
                     marginBottom: 10,
                     fontSize: 14,
                   }}
@@ -385,7 +332,7 @@ export default function Signup() {
 
                 <View
                   style={{
-                    backgroundColor: "#181818",
+                    backgroundColor: "#EFF5F2",
                     borderRadius: 18,
                     paddingHorizontal: 18,
                     paddingVertical: 16,
@@ -394,7 +341,7 @@ export default function Signup() {
                     alignItems: "center",
                   }}
                 >
-                  <Ionicons name="call-outline" size={20} color="#00F5D4" />
+                  <Ionicons name="call-outline" size={20} color="#111315" />
 
                   <TextInput
                     ref={(ref) => {
@@ -409,13 +356,13 @@ export default function Signup() {
                       focusInputInView("phone");
                     }}
                     placeholder="Enter your phone number"
-                    placeholderTextColor="#666"
+                    placeholderTextColor="#99A5A0"
                     keyboardType="phone-pad"
                     returnKeyType="next"
                     onSubmitEditing={() => inputRefs.current.password?.focus()}
                     style={{
                       flex: 1,
-                      color: "white",
+                      color: "#111315",
                       marginLeft: 12,
                       fontSize: 16,
                     }}
@@ -427,7 +374,7 @@ export default function Signup() {
               <View style={{ marginTop: 22 }}>
                 <Text
                   style={{
-                    color: "#777",
+                    color: "#66736E",
                     marginBottom: 10,
                     fontSize: 14,
                   }}
@@ -437,7 +384,7 @@ export default function Signup() {
 
                 <View
                   style={{
-                    backgroundColor: "#181818",
+                    backgroundColor: "#EFF5F2",
                     borderRadius: 18,
                     paddingHorizontal: 18,
                     paddingVertical: 16,
@@ -449,7 +396,7 @@ export default function Signup() {
                   <Ionicons
                     name="lock-closed-outline"
                     size={20}
-                    color="#00F5D4"
+                    color="#111315"
                   />
 
                   <TextInput
@@ -465,13 +412,13 @@ export default function Signup() {
                       focusInputInView("password");
                     }}
                     placeholder="Enter password"
-                    placeholderTextColor="#666"
+                    placeholderTextColor="#99A5A0"
                     secureTextEntry
                     returnKeyType="done"
                     onSubmitEditing={signup}
                     style={{
                       flex: 1,
-                      color: "white",
+                      color: "#111315",
                       marginLeft: 12,
                       fontSize: 16,
                     }}
@@ -483,10 +430,10 @@ export default function Signup() {
                 <Animated.View
                   style={{
                     marginTop: 24,
-                    backgroundColor: "rgba(255,78,104,0.12)",
+                    backgroundColor: "#FBE9E5",
                     borderRadius: 18,
                     borderWidth: 1,
-                    borderColor: "rgba(255,78,104,0.35)",
+                    borderColor: "rgba(194,80,63,0.30)",
                     paddingHorizontal: 16,
                     paddingVertical: 14,
                     flexDirection: "row",
@@ -498,19 +445,19 @@ export default function Signup() {
                       width: 30,
                       height: 30,
                       borderRadius: 15,
-                      backgroundColor: "rgba(255,78,104,0.18)",
+                      backgroundColor: "#FBE9E5",
                       justifyContent: "center",
                       alignItems: "center",
                       marginRight: 12,
                     }}
                   >
-                    <Ionicons name="alert-circle" size={18} color="#FF6B7A" />
+                    <Ionicons name="alert-circle" size={18} color="#C2503F" />
                   </View>
 
                   <View style={{ flex: 1 }}>
                     <Text
                       style={{
-                        color: "#FFFFFF",
+                        color: "#111315",
                         fontSize: 14,
                         fontWeight: "700",
                       }}
@@ -520,7 +467,7 @@ export default function Signup() {
 
                     <Text
                       style={{
-                        color: "#FFB3BC",
+                        color: "#B5402F",
                         fontSize: 13,
                         lineHeight: 19,
                         marginTop: 4,
@@ -539,7 +486,7 @@ export default function Signup() {
                 activeOpacity={0.85}
                 style={{
                   marginTop: 34,
-                  backgroundColor: "#00F5D4",
+                  backgroundColor: "#111315",
                   opacity: isSubmitting ? 0.72 : 1,
 
                   paddingVertical: 18,
@@ -552,14 +499,14 @@ export default function Signup() {
                 }}
               >
                 {isSubmitting ? (
-                  <ActivityIndicator color="#050505" />
+                  <ActivityIndicator color="#FFFFFF" />
                 ) : (
-                  <Ionicons name="sparkles-outline" size={20} color="#050505" />
+                  <Ionicons name="sparkles-outline" size={20} color="#FFFFFF" />
                 )}
 
                 <Text
                   style={{
-                    color: "#050505",
+                    color: "#FFFFFF",
                     fontSize: 17,
                     fontWeight: "bold",
                     marginLeft: 10,
@@ -580,14 +527,14 @@ export default function Signup() {
               >
                 <Text
                   style={{
-                    color: "#777",
+                    color: "#66736E",
                     fontSize: 14,
                   }}
                 >
                   Already have an account?{" "}
                   <Text
                     style={{
-                      color: "#00F5D4",
+                      color: "#111315",
                       fontWeight: "600",
                     }}
                   >

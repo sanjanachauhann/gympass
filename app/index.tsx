@@ -22,12 +22,12 @@ export default function Index() {
     <View
       style={{
         flex: 1,
-        backgroundColor: "#050505",
+        backgroundColor: "#E9F0ED",
         justifyContent: "center",
         alignItems: "center",
       }}
     >
-      <ActivityIndicator size="large" color="#00F5D4" />
+      <ActivityIndicator size="large" color="#111315" />
     </View>
   );
 }
